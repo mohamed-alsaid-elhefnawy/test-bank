@@ -1963,6 +1963,176 @@
       overflow-wrap: anywhere;
     }
 
+    /* Full Bank Sections (60 T/F, 60 MCQ, 120 Final) */
+    .full-sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .section-exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-exam-card::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sec-c1, #0f766e), var(--sec-c2, #14b8a6));
+    }
+
+    .section-exam-card.span-2 {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .section-exam-card.done {
+      border-color: var(--success-border);
+    }
+
+    .section-exam-card.locked {
+      background: var(--surface-2);
+    }
+
+    .section-exam-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-exam-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .section-exam-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid var(--secondary-border);
+    }
+
+    .section-exam-icon.mcq {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .section-exam-icon.final {
+      background: linear-gradient(135deg, #4338ca, #0f766e);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 16px -6px rgba(67, 56, 202, 0.55);
+    }
+
+    .section-exam-icon.locked-ico {
+      background: var(--surface-3);
+      color: var(--text-soft);
+      border: 1px solid var(--border-strong);
+      box-shadow: none;
+    }
+
+    .section-exam-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 3px;
+      line-height: 1.3;
+    }
+
+    .section-exam-desc {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .section-exam-reqs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .section-exam-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-exam-card.span-2 .section-exam-foot {
+      flex-shrink: 0;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .section-exam-meta {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .mistakes-banner {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 760px) {
+      .full-sections-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-exam-card.span-2 {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .section-exam-card.span-2 .section-exam-foot {
+        align-items: stretch;
+      }
+      .section-exam-card .btn-primary,
+      .section-exam-card .btn-outline,
+      .mistakes-banner .btn-outline {
+        width: 100%;
+      }
+      .mistakes-banner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
     .hidden { display: none !important; }
 
     /* Responsive */
@@ -2432,7 +2602,9 @@
       }
 
       function isFinalExamUnlocked() {
-        return STAGES.every((st) => Boolean(state.results[stageKey(st.id, "full")]));
+        const allStagesDone = STAGES.every((st) => Boolean(state.results[stageKey(st.id, "full")]));
+        const bothSectionsDone = Boolean(state.results["all_tf"] && state.results["all_mcq"]);
+        return allStagesDone || bothSectionsDone;
       }
 
       function scoreTone(pct) {
@@ -2547,6 +2719,8 @@
         let pctSum = 0;
         let bestPct = null;
 
+        let scoredCount = 0;
+
         STAGES.forEach((st) => {
           const rMcq = state.results[stageKey(st.id, "mcq")];
           const rTf = state.results[stageKey(st.id, "tf")];
@@ -2554,6 +2728,7 @@
           [rMcq, rTf, rFull].forEach((r) => {
             if (r) {
               doneSlots += 1;
+              scoredCount += 1;
               pctSum += r.bestPct;
               if (bestPct === null || r.bestPct > bestPct) bestPct = r.bestPct;
             }
@@ -2561,12 +2736,25 @@
           if (rFull) completedStages += 1;
         });
 
-        const avgPct = doneSlots > 0 ? Math.round(pctSum / doneSlots) : 0;
-        const overallPct = Math.round((doneSlots / totalSlots) * 100);
+        const allTfRes = state.results["all_tf"];
+        const allTfDraft = state.drafts["all_tf"];
+        const allMcqRes = state.results["all_mcq"];
+        const allMcqDraft = state.drafts["all_mcq"];
         const finalUnlocked = isFinalExamUnlocked();
         const finalRes = state.results["final_all"];
         const finalDraft = state.drafts["final_all"];
         const mistakesCount = state.mistakes.length;
+
+        [allTfRes, allMcqRes, finalRes].forEach((r) => {
+          if (r) {
+            scoredCount += 1;
+            pctSum += r.bestPct;
+            if (bestPct === null || r.bestPct > bestPct) bestPct = r.bestPct;
+          }
+        });
+
+        const avgPct = scoredCount > 0 ? Math.round(pctSum / scoredCount) : 0;
+        const overallPct = Math.round((doneSlots / totalSlots) * 100);
 
         const stagesHtml = STAGES.map((st) => {
           const kMcq = stageKey(st.id, "mcq");
@@ -2736,7 +2924,7 @@
                   <div class="stat-label">مراحل مكتملة</div>
                 </div>
                 <div class="stat-box">
-                  <div class="stat-value">${doneSlots > 0 ? avgPct + "%" : "—"}</div>
+                  <div class="stat-value">${scoredCount > 0 ? avgPct + "%" : "—"}</div>
                   <div class="stat-label">متوسط الدرجات</div>
                 </div>
                 <div class="stat-box">
@@ -2790,42 +2978,117 @@
 
           <section class="stages-grid">${stagesHtml}</section>
 
-          <section class="extras-grid">
-            <div class="extra-card">
-              <div class="extra-info">
-                <div class="extra-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-                </div>
-                <div>
-                  <h3 class="extra-title">الامتحان الشامل النهائي (120 سؤال)</h3>
-                  <p class="extra-desc">
-                    ${finalUnlocked
-                      ? (finalRes ? `مفتوح ✓ • أفضل نتيجة: ${finalRes.bestScore}/${finalRes.total} (${finalRes.bestPct}%)` : "جاهز! 60 MCQ + 60 True/False معاً")
-                      : `يُفتح بعد إتمام الامتحانات الكاملة للمراحل الأربع (${completedStages}/4)`}
-                  </p>
-                </div>
-              </div>
-              <button type="button" class="btn-primary" id="startFinalBtn" ${finalUnlocked ? "" : "disabled"}>
-                ${finalUnlocked ? (finalDraft ? `استكمال (${Object.keys(finalDraft.answers || {}).length}/120)` : "ابدأ الامتحان النهائي") : "مغلق 🔒"}
-              </button>
+          <div class="section-head" style="margin-top:30px;">
+            <div>
+              <h2 class="section-title">الاختبارات الكاملة (True / False • MCQ • الامتحان النهائي)</h2>
+              <p class="section-sub">حل سيكشن الـ True/False كامل (60 سؤال)، وسيكشن الـ MCQ كامل (60 سؤال)، وبعدين الامتحان الـ 120 سؤال الكاملين.</p>
             </div>
+          </div>
 
-            <div class="extra-card">
-              <div class="extra-info">
-                <div class="extra-icon warn">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <section class="full-sections-grid">
+            <article class="section-exam-card ${allTfRes ? "done" : ""}" style="--sec-c1:#0f766e;--sec-c2:#14b8a6;">
+              <div class="section-exam-head">
+                <div class="section-exam-info">
+                  <div class="section-exam-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="section-exam-title">سيكشن الـ True / False الكامل (60 سؤال)</h3>
+                    <p class="section-exam-desc">كل أسئلة الصح والغلط من PDF #1 لحد #60 في امتحان واحد متكامل.</p>
+                  </div>
+                </div>
+                <span class="status-chip ${allTfRes ? "done" : allTfDraft ? "progress" : "ready"}">${allTfRes ? "مكتمل ✓" : allTfDraft ? "قيد التقدم" : "متاح"}</span>
+              </div>
+              <div class="section-exam-foot">
+                <span class="section-exam-meta">
+                  ${allTfDraft
+                    ? `<span style="color:var(--warning);font-weight:700;">مسودة محفوظة (${Object.keys(allTfDraft.answers || {}).length}/60)</span>`
+                    : allTfRes
+                      ? `<span class="part-score ${scoreTone(allTfRes.bestPct)}">أفضل نتيجة: ${allTfRes.bestScore}/${allTfRes.total} (${allTfRes.bestPct}%)</span> • ${allTfRes.attempts} محاولة`
+                      : "60 سؤال • بنفس ترتيب الـ PDF"}
+                </span>
+                <button type="button" class="btn-primary" id="startAllTfBtn">
+                  ${allTfDraft ? `استكمال (${Object.keys(allTfDraft.answers || {}).length}/60)` : allTfRes ? "إعادة الحل" : "ابدأ True / False (60) ←"}
+                </button>
+              </div>
+            </article>
+
+            <article class="section-exam-card ${allMcqRes ? "done" : ""}" style="--sec-c1:#4338ca;--sec-c2:#6366f1;">
+              <div class="section-exam-head">
+                <div class="section-exam-info">
+                  <div class="section-exam-icon mcq">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="section-exam-title">سيكشن الـ MCQ الكامل (60 سؤال)</h3>
+                    <p class="section-exam-desc">كل أسئلة الاختيار من متعدد من PDF #1 لحد #60 في امتحان واحد متكامل.</p>
+                  </div>
+                </div>
+                <span class="status-chip ${allMcqRes ? "done" : allMcqDraft ? "progress" : "ready"}">${allMcqRes ? "مكتمل ✓" : allMcqDraft ? "قيد التقدم" : "متاح"}</span>
+              </div>
+              <div class="section-exam-foot">
+                <span class="section-exam-meta">
+                  ${allMcqDraft
+                    ? `<span style="color:var(--warning);font-weight:700;">مسودة محفوظة (${Object.keys(allMcqDraft.answers || {}).length}/60)</span>`
+                    : allMcqRes
+                      ? `<span class="part-score ${scoreTone(allMcqRes.bestPct)}">أفضل نتيجة: ${allMcqRes.bestScore}/${allMcqRes.total} (${allMcqRes.bestPct}%)</span> • ${allMcqRes.attempts} محاولة`
+                      : "60 سؤال • بنفس ترتيب الـ PDF"}
+                </span>
+                <button type="button" class="btn-primary" id="startAllMcqBtn">
+                  ${allMcqDraft ? `استكمال (${Object.keys(allMcqDraft.answers || {}).length}/60)` : allMcqRes ? "إعادة الحل" : "ابدأ MCQ (60) ←"}
+                </button>
+              </div>
+            </article>
+
+            <article class="section-exam-card span-2 ${finalRes ? "done" : finalUnlocked ? "" : "locked"}" style="--sec-c1:#4338ca;--sec-c2:#0f766e;">
+              <div class="section-exam-info">
+                <div class="section-exam-icon ${finalUnlocked ? "final" : "locked-ico"}">
+                  ${finalUnlocked
+                    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>`
+                    : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`}
                 </div>
                 <div>
-                  <h3 class="extra-title">تدريب على الأخطاء المحفوظة</h3>
-                  <p class="extra-desc">
-                    ${mistakesCount > 0 ? `لديك ${mistakesCount} سؤال أخطأت فيها سابقاً وتحتاج تثبيت.` : "لا توجد أخطاء مسجلة حالياً — استمر!"}
+                  <h3 class="section-exam-title">الامتحان الشامل النهائي الكامل (120 سؤال)</h3>
+                  <p class="section-exam-desc">
+                    ${finalUnlocked
+                      ? (finalRes
+                        ? `مفتوح ✓ • أفضل نتيجة: ${finalRes.bestScore}/${finalRes.total} (${finalRes.bestPct}%) • ${finalRes.attempts} محاولة`
+                        : "جاهز! 60 سؤال MCQ + 60 سؤال True/False معاً مع تفصيل الدرجة لكل نوع.")
+                      : "يُفتح تلقائياً بعد حل سيكشن الـ True/False (60) وسيكشن الـ MCQ (60)، أو بعد إتمام المراحل الأربع."}
                   </p>
+                  ${!finalUnlocked ? `
+                    <div class="section-exam-reqs">
+                      <span class="req-pill ${allTfRes ? "ok" : ""}">${allTfRes ? "✓" : "○"} True/False (60)</span>
+                      <span class="req-pill ${allMcqRes ? "ok" : ""}">${allMcqRes ? "✓" : "○"} MCQ (60)</span>
+                      <span>أو</span>
+                      <span class="req-pill ${completedStages === 4 ? "ok" : ""}">${completedStages === 4 ? "✓" : "○"} المراحل الأربع (${completedStages}/4)</span>
+                    </div>
+                  ` : ""}
                 </div>
               </div>
-              <button type="button" class="btn-outline" id="startMistakesBtn" ${mistakesCount > 0 ? "" : "disabled"}>
-                ${mistakesCount > 0 ? `راجع (${mistakesCount}) سؤال` : "لا توجد أخطاء"}
-              </button>
+              <div class="section-exam-foot">
+                <button type="button" class="btn-primary" id="startFinalBtn" ${finalUnlocked ? "" : "disabled"}>
+                  ${finalUnlocked ? (finalDraft ? `استكمال (${Object.keys(finalDraft.answers || {}).length}/120)` : finalRes ? "إعادة الامتحان الـ 120 سؤال" : "ابدأ الامتحان الـ 120 سؤال ←") : "مغلق 🔒"}
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <section class="mistakes-banner">
+            <div class="extra-info">
+              <div class="extra-icon warn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              </div>
+              <div>
+                <h3 class="extra-title">تدريب على الأخطاء المحفوظة</h3>
+                <p class="extra-desc">
+                  ${mistakesCount > 0 ? `لديك ${mistakesCount} سؤال أخطأت فيها سابقاً وتحتاج تثبيت.` : "لا توجد أخطاء مسجلة حالياً — استمر!"}
+                </p>
+              </div>
             </div>
+            <button type="button" class="btn-outline" id="startMistakesBtn" ${mistakesCount > 0 ? "" : "disabled"}>
+              ${mistakesCount > 0 ? `راجع (${mistakesCount}) سؤال` : "لا توجد أخطاء"}
+            </button>
           </section>
 
           <section class="keywords-card">
@@ -2951,6 +3214,9 @@
           });
         });
 
+        document.getElementById("startAllTfBtn").addEventListener("click", () => startFullSection("tf"));
+        document.getElementById("startAllMcqBtn").addEventListener("click", () => startFullSection("mcq"));
+
         const finalBtn = document.getElementById("startFinalBtn");
         if (finalBtn && !finalBtn.disabled) {
           finalBtn.addEventListener("click", startFinalExam);
@@ -3054,9 +3320,34 @@
         startTimer();
       }
 
+      function startFullSection(type) {
+        const isTf = type === "tf";
+        const key = isTf ? "all_tf" : "all_mcq";
+        if (state.drafts[key]) {
+          session = state.drafts[key];
+          setView("quiz");
+          renderQuiz();
+          startTimer();
+          showToast("تم استكمال محاولتك المحفوظة.");
+          return;
+        }
+        session = buildSession({
+          key,
+          title: isTf ? "سيكشن الـ True / False الكامل (60 سؤال)" : "سيكشن الـ MCQ الكامل (60 سؤال)",
+          subtitle: isTf ? "All 60 True / False Questions (PDF #1–#60)" : "All 60 Multiple Choice Questions (PDF #1–#60)",
+          stageId: null,
+          part: isTf ? "all_tf" : "all_mcq",
+          questions: isTf ? TF_BANK : MCQ_BANK
+        });
+        saveDraft();
+        setView("quiz");
+        renderQuiz();
+        startTimer();
+      }
+
       function startFinalExam() {
         if (!isFinalExamUnlocked()) {
-          showToast("أكمل المراحل الأربع أولاً لفتح الامتحان الشامل النهائي.");
+          showToast("أكمل سيكشن الـ True/False والـ MCQ (أو المراحل الأربع) أولاً لفتح الامتحان الشامل النهائي.");
           return;
         }
         const key = "final_all";
@@ -3537,7 +3828,7 @@
               justUnlockedStage = snap.stageId;
             }
           }
-          if (snap.part === "full" && !wasFinalUnlocked && isFinalExamUnlocked()) {
+          if ((snap.part === "full" || snap.part === "all_tf" || snap.part === "all_mcq") && !wasFinalUnlocked && isFinalExamUnlocked()) {
             justUnlockedFinal = true;
           }
         }
@@ -3593,8 +3884,8 @@
         } else if (r.justUnlockedFinal) {
           unlockBanner = `
             <div class="unlock-banner">
-              <div class="unlock-banner-text">🏆 مبروك! أنهيت جميع المراحل الأربع وتم فتح <strong>الامتحان الشامل النهائي (120 سؤال)</strong>!</div>
-              <button type="button" class="btn-primary" id="startUnlockedFinalBtn">ابدأ الامتحان النهائي ←</button>
+              <div class="unlock-banner-text">🏆 مبروك! تم فتح <strong>الامتحان الشامل النهائي الكامل (120 سؤال)</strong> — 60 MCQ + 60 True/False معاً!</div>
+              <button type="button" class="btn-primary" id="startUnlockedFinalBtn">ابدأ الامتحان الـ 120 سؤال ←</button>
             </div>
           `;
         }
@@ -3727,6 +4018,8 @@
 
         document.getElementById("retakeQuizBtn").addEventListener("click", () => {
           if (r.meta.isCustom) startCustomMistakeQuiz(r.meta.questionIds, "إعادة التدريب");
+          else if (r.meta.part === "all_tf") startFullSection("tf");
+          else if (r.meta.part === "all_mcq") startFullSection("mcq");
           else if (r.meta.part === "final") startFinalExam();
           else startStageQuiz(r.meta.stageId, r.meta.part);
         });
