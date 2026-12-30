@@ -1,0 +1,3849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان القانون وحقوق الإنسان | 120 سؤال تفاعلي</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-accent: #eef2ff;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --primary-text: #ffffff;
+      --secondary: #0f766e;
+      --secondary-soft: #f0fdfa;
+      --secondary-border: #99f6e4;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --error: #dc2626;
+      --error-soft: #fef2f2;
+      --error-border: #fecaca;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --locked-bg: #f1f5f9;
+      --locked-text: #64748b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --font-ar: 'Segoe UI', Tahoma, 'Arial', system-ui, -apple-system, sans-serif;
+      --font-en: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-accent: #111a30;
+      --surface: #131c31;
+      --surface-2: #18233c;
+      --surface-3: #1e2b48;
+      --border: #263453;
+      --border-strong: #35476e;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(129, 140, 248, 0.35);
+      --primary-text: #0b1120;
+      --secondary: #2dd4bf;
+      --secondary-soft: rgba(45, 212, 191, 0.12);
+      --secondary-border: rgba(45, 212, 191, 0.35);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.35);
+      --error: #f87171;
+      --error-soft: rgba(239, 68, 68, 0.14);
+      --error-border: rgba(248, 113, 113, 0.35);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.35);
+      --locked-bg: #172138;
+      --locked-text: #7e8fa9;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 44px -14px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 900px 420px at 50% -120px, var(--bg-accent), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-ar);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 66px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4338ca, #0f766e);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px -6px rgba(67, 56, 202, 0.5);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin: 1px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .icon-btn.danger:hover {
+      color: var(--error);
+      border-color: var(--error-border);
+      background: var(--error-soft);
+    }
+
+    .icon-btn-square {
+      width: 38px;
+      padding: 0;
+    }
+
+    /* Main Views */
+    main {
+      padding: 26px 0 60px;
+    }
+
+    .view {
+      animation: fadeIn 0.24s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Summary Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    .hero-desc {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .overall-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .overall-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--surface-3);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4338ca, #0d9488);
+      border-radius: var(--radius-pill);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Settings Bar */
+    .prefs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .prefs-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: var(--surface-3);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .toggle-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .toggle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      transition: background 0.18s ease;
+    }
+
+    .toggle-pill.active .toggle-dot {
+      background: var(--primary);
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 14px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin: 0;
+    }
+
+    /* Stage Grid */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-card.completed {
+      border-color: var(--success-border);
+    }
+
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--stage-c1, #4338ca), var(--stage-c2, #6366f1));
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      margin-bottom: 8px;
+    }
+
+    .stage-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0 0 3px;
+      line-height: 1.35;
+    }
+
+    .stage-en {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin: 0;
+    }
+
+    .status-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+
+    .status-chip.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .status-chip.progress {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .status-chip.ready {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .stage-progress-bar {
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-3);
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .stage-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--stage-c1, #4338ca), var(--stage-c2, #0d9488));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    /* Part Action Rows */
+    .parts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .parts-row-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .part-btn {
+      width: 100%;
+      text-align: right;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .part-btn:hover:not(:disabled) {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .part-btn.done {
+      border-color: var(--success-border);
+      background: color-mix(in srgb, var(--success-soft) 60%, var(--surface));
+    }
+
+    .part-btn.done:hover:not(:disabled) {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .part-btn.has-draft {
+      border-color: var(--warning-border);
+      background: color-mix(in srgb, var(--warning-soft) 50%, var(--surface));
+    }
+
+    .part-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .part-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .part-type-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-en);
+    }
+
+    .part-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      width: 100%;
+    }
+
+    .part-score {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--success);
+    }
+
+    .part-score.mid {
+      color: var(--warning);
+    }
+
+    .part-score.low {
+      color: var(--error);
+    }
+
+    .part-cta {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.78rem;
+    }
+
+    /* Full Stage Button */
+    .full-stage-btn {
+      width: 100%;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      border: 1px solid var(--border);
+    }
+
+    .full-stage-btn.locked {
+      background: var(--locked-bg);
+      color: var(--locked-text);
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+
+    .full-stage-btn.unlocked {
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -8px rgba(67, 56, 202, 0.65);
+    }
+
+    html[data-theme="dark"] .full-stage-btn.unlocked {
+      background: linear-gradient(135deg, #4f46e5, #0f766e);
+    }
+
+    .full-stage-btn.unlocked:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .full-stage-btn.done {
+      background: var(--success-soft);
+      color: var(--text);
+      border: 1.5px solid var(--success-border);
+    }
+
+    .full-stage-btn.done:hover:not(:disabled) {
+      border-color: var(--success);
+    }
+
+    .full-stage-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .full-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .full-stage-btn.locked .full-icon {
+      background: var(--surface);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+
+    .full-stage-btn.done .full-icon {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .full-title {
+      font-size: 0.93rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .full-desc {
+      font-size: 0.77rem;
+      opacity: 0.88;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .req-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .req-pill.ok {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .full-action-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .full-stage-btn.done .full-action-badge {
+      background: var(--surface);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    /* Extra Modes Bar */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .extra-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .extra-info {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .extra-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid var(--secondary-border);
+    }
+
+    .extra-icon.warn {
+      background: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    .extra-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 0 0 2px;
+    }
+
+    .extra-desc {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px -4px rgba(67, 56, 202, 0.45);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      background: var(--surface-3);
+      color: var(--text-soft);
+      box-shadow: none;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-success {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--success);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--error);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* QUIZ VIEW */
+    .quiz-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .quiz-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .quiz-heading {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .quiz-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .quiz-status-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .pill-metric.urgent {
+      background: var(--error-soft);
+      border-color: var(--error-border);
+      color: var(--error);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .q-type-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-3);
+      color: var(--text-muted);
+      font-family: var(--font-en);
+    }
+
+    .q-type-badge.tf {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid var(--secondary-border);
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .q-prompt {
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 22px;
+      color: var(--text);
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .options-tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      direction: ltr;
+      font-family: var(--font-en);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--text);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: var(--text);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: #fff;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .option-btn.tf-card {
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 18px;
+      gap: 10px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .option-btn.tf-card .option-letter {
+      width: 46px;
+      height: 46px;
+      font-size: 1.1rem;
+      border-radius: 50%;
+    }
+
+    .instant-feedback {
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .instant-feedback.correct {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .instant-feedback.wrong {
+      background: var(--error-soft);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+    }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .q-footer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 0.71rem;
+      font-family: var(--font-en);
+      font-weight: 700;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-3);
+      color: var(--text-muted);
+    }
+
+    /* Navigator Sidebar */
+    .nav-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 84px;
+    }
+
+    .nav-panel-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .nav-cell {
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-cell:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .nav-cell.answered {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .nav-cell.practice-correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .nav-cell.practice-wrong {
+      background: var(--error-soft);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .nav-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .nav-cell.flagged::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      inset-inline-end: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin: 14px 0;
+      padding: 10px 0;
+      border-block: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .legend-dot.ans { background: var(--primary-soft); border-color: var(--primary); }
+    .legend-dot.flg { background: var(--warning); border-color: var(--warning); border-radius: 50%; }
+
+    .nav-stats {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .nav-stats-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* RESULTS VIEW */
+    .result-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+    }
+
+    .score-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 150px;
+      height: 150px;
+    }
+
+    .score-ring-text {
+      position: absolute;
+      text-align: center;
+    }
+
+    .score-ring-pct {
+      font-size: 1.9rem;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-ring-raw {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-grade {
+      font-size: 1.45rem;
+      font-weight: 900;
+      margin: 0 0 6px;
+    }
+
+    .result-sub {
+      color: var(--text-muted);
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+    }
+
+    .result-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-chip {
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .metric-chip.ok { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+    .metric-chip.bad { background: var(--error-soft); border-color: var(--error-border); color: var(--error); }
+    .metric-chip.skip { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning); }
+
+    .unlock-banner {
+      background: linear-gradient(135deg, rgba(67, 56, 202, 0.1), rgba(15, 118, 110, 0.12));
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .unlock-banner-text {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .breakdown-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .breakdown-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .breakdown-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    /* Review Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-card.correct { border-inline-start-color: var(--success); }
+    .review-card.wrong { border-inline-start-color: var(--error); }
+    .review-card.unanswered { border-inline-start-color: var(--warning); }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .review-q {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .review-answers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .ans-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .ans-box.ok { background: var(--success-soft); border-color: var(--success-border); }
+    .ans-box.bad { background: var(--error-soft); border-color: var(--error-border); }
+    .ans-box.skip { background: var(--warning-soft); border-color: var(--warning-border); }
+
+    .ans-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    html[data-theme="dark"] .toast {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* Order Controls */
+    .pref-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pref-group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .quiz-order-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .order-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .order-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .seg-control.compact {
+      padding: 2px;
+    }
+
+    .seg-control.compact .seg-btn {
+      padding: 4px 10px;
+      font-size: 0.75rem;
+    }
+
+    /* Red-flag Keywords Table */
+    .keywords-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--error-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .keywords-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--error);
+      line-height: 1.45;
+    }
+
+    .keywords-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--error-soft);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .keywords-table-wrap {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    .keywords-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: center;
+    }
+
+    .keywords-table th {
+      background: var(--surface-3);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 11px 12px;
+      border-bottom: 1.5px solid var(--border-strong);
+      letter-spacing: 0.01em;
+    }
+
+    .keywords-table td {
+      padding: 10px 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      overflow-wrap: anywhere;
+    }
+
+    .keywords-table td:last-child {
+      border-right: none;
+    }
+
+    .keywords-table tbody tr:nth-child(even) td {
+      background: var(--surface-2);
+    }
+
+    .keywords-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .keywords-table tbody td:not(.empty):hover {
+      background: var(--error-soft);
+      color: var(--text);
+    }
+
+    .keywords-table td.empty {
+      background: transparent;
+      color: transparent;
+    }
+
+    @media (max-width: 520px) {
+      .keywords-table td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* 6x10 MCQ Answer Key Table */
+    .answer-key-card {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .answer-key-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+
+    .answer-key-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .answer-key-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .answer-key-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .answer-key-wrap {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    .answer-key-table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .answer-key-table td {
+      padding: 10px 10px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      font-size: 0.79rem;
+      line-height: 1.38;
+      color: var(--text-muted);
+    }
+
+    .answer-key-table td:last-child {
+      border-right: none;
+    }
+
+    .answer-key-table tbody tr:nth-child(even) td {
+      background: var(--surface-2);
+    }
+
+    .answer-key-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .answer-key-table tbody td:hover {
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+
+    .ak-cell-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .ak-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ak-letter {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .ak-letter.A {
+      background: var(--secondary-soft);
+      border-color: var(--secondary-border);
+      color: var(--secondary);
+    }
+
+    .ak-letter.C {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .ak-letter.D {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .ak-text {
+      display: block;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-top { grid-template-columns: 1fr; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .nav-panel { position: static; }
+      .nav-grid { grid-template-columns: repeat(10, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .stages-grid { grid-template-columns: 1fr; }
+      .extras-grid { grid-template-columns: 1fr; }
+      .result-hero { grid-template-columns: 1fr; text-align: center; }
+      .result-metrics, .result-actions { justify-content: center; }
+      .breakdown-bar { grid-template-columns: 1fr; }
+      .extra-card { flex-direction: column; align-items: stretch; }
+      .extra-card .btn-primary, .extra-card .btn-outline { width: 100%; }
+      .nav-grid { grid-template-columns: repeat(6, 1fr); }
+      .brand-sub { display: none; }
+      .icon-btn .btn-label { display: none; }
+      .icon-btn { padding: 0 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .parts-row-pair { grid-template-columns: 1fr; }
+      .options-tf-grid { grid-template-columns: 1fr; }
+      .question-card { padding: 18px; }
+      .hero-card { padding: 18px; }
+      .q-prompt { font-size: 1.08rem; }
+      .stats-grid { gap: 8px; }
+      .stat-value { font-size: 1.2rem; }
+      .nav-grid { grid-template-columns: repeat(5, 1fr); }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 7h14"/>
+            <path d="m3 14 3-7 3 7a3 3 0 0 1-6 0Z"/>
+            <path d="m15 14 3-7 3 7a3 3 0 0 1-6 0Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">امتحان القانون وحقوق الإنسان</h1>
+          <p class="brand-sub ltr">Introduction to Law &amp; Human Rights • 60 MCQ + 60 True/False</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="themeBtn" class="icon-btn icon-btn-square" type="button" title="تغيير المظهر" aria-label="تغيير المظهر"></button>
+        <button id="resetAllBtn" class="icon-btn danger" type="button" title="إعادة تعيين كل التقدم">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span class="btn-label">إعادة تعيين</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="viewHome" class="view"></div>
+    <div id="viewQuiz" class="view hidden"></div>
+    <div id="viewResults" class="view hidden"></div>
+  </main>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         QUESTION BANK — Verbatim from Human_Rights_MCQ_TF_Answers_Under_Each_Question.pdf
+         60 Multiple Choice Questions + 60 True / False Questions = 120 Total
+         ===================================================================== */
+      const MCQ_BANK = [
+        // Stage 1: Q1 - Q15
+        { id: "m1", num: 1, stage: 1, type: "mcq", q: "The supreme source of law in Egypt is:", options: ["Custom", "Constitution", "Court rulings", "Religious opinion"], answer: 1 },
+        { id: "m2", num: 2, stage: 1, type: "mcq", q: "Judicial precedent means:", options: ["Personal belief", "Binding parliamentary law", "Past court decisions used as guidance", "Executive orders"], answer: 2 },
+        { id: "m3", num: 3, stage: 1, type: "mcq", q: "Islamic Shari’a is primarily applied in:", options: ["Tax law", "Personal status matters", "Environmental law", "International trade"], answer: 1 },
+        { id: "m4", num: 4, stage: 1, type: "mcq", q: "Custom is considered a source of law when:", options: ["It contradicts the Constitution", "No written law exists", "It is religiously enforced", "It’s temporary"], answer: 1 },
+        { id: "m5", num: 5, stage: 1, type: "mcq", q: "Which of the following is not a formal source of law?", options: ["Legislation", "Judicial precedent", "Custom", "Social media"], answer: 3 },
+        { id: "m6", num: 6, stage: 1, type: "mcq", q: "Public law regulates:", options: ["Business contracts", "Personal relationships", "Relations between the state and individuals", "Marriage only"], answer: 2 },
+        { id: "m7", num: 7, stage: 1, type: "mcq", q: "Private law mainly governs:", options: ["Government power", "Criminal cases", "Civil and commercial relations", "Constitutional issues"], answer: 2 },
+        { id: "m8", num: 8, stage: 1, type: "mcq", q: "Procedural law refers to:", options: ["Substantive rights", "Legal procedures and processes", "Legal definitions", "Law enforcement only"], answer: 1 },
+        { id: "m9", num: 9, stage: 1, type: "mcq", q: "International law regulates:", options: ["Only criminal matters", "Relations between states", "Municipal affairs", "Local businesses"], answer: 1 },
+        { id: "m10", num: 10, stage: 1, type: "mcq", q: "A key difference between public and private law is:", options: ["Enforcement", "Parties involved", "Geography", "Language used"], answer: 1 },
+        { id: "m11", num: 11, stage: 1, type: "mcq", q: "Constitutional law regulates:", options: ["Criminal sentences", "State structure and powers", "Family matters", "Business contracts"], answer: 1 },
+        { id: "m12", num: 12, stage: 1, type: "mcq", q: "Administrative law governs:", options: ["Personal behavior", "Relations within private companies", "Activities of public authorities", "Sports organizations"], answer: 2 },
+        { id: "m13", num: 13, stage: 1, type: "mcq", q: "Criminal law is concerned with:", options: ["Political rights", "Punishment of offenses", "Divorce proceedings", "Labor strikes"], answer: 1 },
+        { id: "m14", num: 14, stage: 1, type: "mcq", q: "An example of public law is:", options: ["Contract law", "Civil law", "Constitutional law", "Personal status law"], answer: 2 },
+        { id: "m15", num: 15, stage: 1, type: "mcq", q: "Administrative decisions are subject to:", options: ["Shari’a courts", "State Council courts", "Family courts", "Economic courts"], answer: 1 },
+
+        // Stage 2: Q16 - Q30
+        { id: "m16", num: 16, stage: 2, type: "mcq", q: "Civil law governs:", options: ["Crimes", "Political elections", "Property and obligations", "Government procedures"], answer: 2 },
+        { id: "m17", num: 17, stage: 2, type: "mcq", q: "Commercial law regulates:", options: ["Environmental issues", "Personal disputes", "Business and trade activities", "Taxation"], answer: 2 },
+        { id: "m18", num: 18, stage: 2, type: "mcq", q: "Labor law focuses on:", options: ["Marriage disputes", "Employer-employee relationships", "International trade", "Human rights law"], answer: 1 },
+        { id: "m19", num: 19, stage: 2, type: "mcq", q: "Personal status law covers:", options: ["Corporate law", "Marriage and divorce", "Criminal sentencing", "Electoral procedures"], answer: 1 },
+        { id: "m20", num: 20, stage: 2, type: "mcq", q: "Family law is mainly derived from:", options: ["Criminal codes", "Military regulations", "Islamic Shari’a", "Commercial practice"], answer: 2 },
+        { id: "m21", num: 21, stage: 2, type: "mcq", q: "A natural person is:", options: ["A legal entity", "A business owner", "A human being", "A government institution"], answer: 2 },
+        { id: "m22", num: 22, stage: 2, type: "mcq", q: "A company is an example of a:", options: ["Natural person", "Legal fiction", "Juridical person", "Stateless person"], answer: 2 },
+        { id: "m23", num: 23, stage: 2, type: "mcq", q: "Capacity to enjoy rights begins:", options: ["At age 18", "After marriage", "From birth", "After registration"], answer: 2 },
+        { id: "m24", num: 24, stage: 2, type: "mcq", q: "Capacity to exercise rights requires:", options: ["Citizenship only", "Reaching legal age and mental soundness", "Owning property", "Religious qualification"], answer: 1 },
+        { id: "m25", num: 25, stage: 2, type: "mcq", q: "Which of the following may reduce legal capacity?", options: ["Legal training", "Public employment", "Mental illness", "Age above 21"], answer: 2 },
+        { id: "m26", num: 26, stage: 2, type: "mcq", q: "Human rights are:", options: ["Granted by governments", "Cultural values", "Inherent and universal", "Temporary laws"], answer: 2 },
+        { id: "m27", num: 27, stage: 2, type: "mcq", q: "A key characteristic of human rights is:", options: ["National limitation", "Religious exclusivity", "Universality", "Taxability"], answer: 2 },
+        { id: "m28", num: 28, stage: 2, type: "mcq", q: "Human rights are derived from:", options: ["Domestic politics", "Tradition only", "Law, morality, and international instruments", "Local community votes"], answer: 2 },
+        { id: "m29", num: 29, stage: 2, type: "mcq", q: "The modern era of human rights started after:", options: ["World War I", "French Revolution", "World War II", "Industrial Revolution"], answer: 2 },
+        { id: "m30", num: 30, stage: 2, type: "mcq", q: "Human rights apply to:", options: ["Citizens only", "Males only", "All human beings", "Adults only"], answer: 2 },
+
+        // Stage 3: Q31 - Q45
+        { id: "m31", num: 31, stage: 3, type: "mcq", q: "First-generation rights focus on:", options: ["Economic support", "Social welfare", "Civil and political freedoms", "Environmental balance"], answer: 2 },
+        { id: "m32", num: 32, stage: 3, type: "mcq", q: "The right to work belongs to:", options: ["First generation", "Second generation", "Third generation", "None"], answer: 1 },
+        { id: "m33", num: 33, stage: 3, type: "mcq", q: "Right to peace is considered a:", options: ["First-gen right", "Second-gen right", "Third-gen collective right", "Domestic right only"], answer: 2 },
+        { id: "m34", num: 34, stage: 3, type: "mcq", q: "Which of the following is a second-generation right?", options: ["Right to fair trial", "Freedom of belief", "Right to education", "Right to vote"], answer: 2 },
+        { id: "m35", num: 35, stage: 3, type: "mcq", q: "Third-generation rights aim to:", options: ["Support individuals only", "Promote corporate power", "Address global and group interests", "Limit human rights"], answer: 2 },
+        { id: "m36", num: 36, stage: 3, type: "mcq", q: "The UDHR was adopted in:", options: ["1948", "1955", "1919", "1979"], answer: 0 },
+        { id: "m37", num: 37, stage: 3, type: "mcq", q: "The UDHR is:", options: ["A treaty", "Legally binding", "A moral and political document", "Constitution"], answer: 2 },
+        { id: "m38", num: 38, stage: 3, type: "mcq", q: "How many articles are in the UDHR?", options: ["20", "25", "30", "35"], answer: 2 },
+        { id: "m39", num: 39, stage: 3, type: "mcq", q: "The UDHR influenced:", options: ["Only the UN Charter", "No real legal changes", "Many constitutions and treaties", "Religious laws only"], answer: 2 },
+        { id: "m40", num: 40, stage: 3, type: "mcq", q: "The UDHR promotes:", options: ["Religious governance", "Human dignity, freedom, and equality", "Local traditions", "Class-based rights"], answer: 1 },
+        { id: "m41", num: 41, stage: 3, type: "mcq", q: "ICCPR focuses on:", options: ["Economic rights", "Political and civil rights", "Environmental rights", "Gender rights only"], answer: 1 },
+        { id: "m42", num: 42, stage: 3, type: "mcq", q: "ICESCR guarantees:", options: ["Voting rights", "Property protection", "Economic, social, and cultural rights", "Criminal procedure"], answer: 2 },
+        { id: "m43", num: 43, stage: 3, type: "mcq", q: "CEDAW protects:", options: ["Religious freedom", "Women's rights", "Refugees", "Disabled persons"], answer: 1 },
+        { id: "m44", num: 44, stage: 3, type: "mcq", q: "The African Charter is a:", options: ["UN treaty", "Regional human rights agreement", "Bilateral trade deal", "National constitution"], answer: 1 },
+        { id: "m45", num: 45, stage: 3, type: "mcq", q: "International human rights treaties become binding when:", options: ["Signed", "Ratified", "Discussed", "Printed"], answer: 1 },
+
+        // Stage 4: Q46 - Q60
+        { id: "m46", num: 46, stage: 4, type: "mcq", q: "Article 93 of the Constitution states:", options: ["Treaties are not part of the law", "Treaties become law when ratified", "Human rights are limited", "Courts ignore international law"], answer: 1 },
+        { id: "m47", num: 47, stage: 4, type: "mcq", q: "The Egyptian Constitution was adopted in:", options: ["2011", "2014", "1971", "2005"], answer: 1 },
+        { id: "m48", num: 48, stage: 4, type: "mcq", q: "The National Council for Human Rights was established in:", options: ["1980", "1995", "2003", "2021"], answer: 2 },
+        { id: "m49", num: 49, stage: 4, type: "mcq", q: "Egyptian citizens can report rights violations to:", options: ["Political parties", "Social media", "National courts", "Private companies"], answer: 2 },
+        { id: "m50", num: 50, stage: 4, type: "mcq", q: "NGOs contribute to human rights by:", options: ["Enforcing laws", "Writing criminal codes", "Monitoring and raising awareness", "Appointing judges"], answer: 2 },
+        { id: "m51", num: 51, stage: 4, type: "mcq", q: "The right to digital privacy is part of:", options: ["Traditional law", "Criminal law", "Human rights in the digital age", "Military law"], answer: 2 },
+        { id: "m52", num: 52, stage: 4, type: "mcq", q: "Refugees have the right to:", options: ["Be deported", "Legal protection and shelter", "Remain stateless", "Political office"], answer: 1 },
+        { id: "m53", num: 53, stage: 4, type: "mcq", q: "Climate change threatens:", options: ["Property laws", "Human rights, especially health and life", "Commercial agreements", "Election procedures"], answer: 1 },
+        { id: "m54", num: 54, stage: 4, type: "mcq", q: "Women’s rights are protected by:", options: ["Local traditions only", "CEDAW and national laws", "Military codes", "Transport ministries"], answer: 1 },
+        { id: "m55", num: 55, stage: 4, type: "mcq", q: "Environmental rights belong to:", options: ["Criminal law", "Second-generation rights", "Third-generation (solidarity) rights", "Civil code only"], answer: 2 },
+        { id: "m56", num: 56, stage: 4, type: "mcq", q: "Law can be defined as:", options: ["Moral guidance", "General, binding rules enforced by the state", "Custom only", "Religious belief"], answer: 1 },
+        { id: "m57", num: 57, stage: 4, type: "mcq", q: "Human rights are considered:", options: ["Temporary ideas", "Government-created privileges", "Universal and indivisible", "Political tools only"], answer: 2 },
+        { id: "m58", num: 58, stage: 4, type: "mcq", q: "Substantive law refers to:", options: ["Rules of evidence", "Basic rights and duties", "Court procedures", "Government policy"], answer: 1 },
+        { id: "m59", num: 59, stage: 4, type: "mcq", q: "Rule of law ensures that:", options: ["Officials are above the law", "Laws apply to everyone equally", "Laws are secret", "Police can act outside the law"], answer: 1 },
+        { id: "m60", num: 60, stage: 4, type: "mcq", q: "One function of law is to:", options: ["Create disorder", "Limit development", "Protect freedoms and settle disputes", "Abolish rights"], answer: 2 }
+      ];
+
+      const TF_BANK = [
+        // Stage 1: Q1 - Q15
+        { id: "t1", num: 1, stage: 1, type: "tf", q: "The Constitution is the highest legal document in Egypt.", answer: true },
+        { id: "t2", num: 2, stage: 1, type: "tf", q: "Shari’a law is not recognized in the Egyptian legal system.", answer: false },
+        { id: "t3", num: 3, stage: 1, type: "tf", q: "All laws must comply with the Constitution.", answer: true },
+        { id: "t4", num: 4, stage: 1, type: "tf", q: "Custom has no value in legal interpretation.", answer: false },
+        { id: "t5", num: 5, stage: 1, type: "tf", q: "Court decisions never influence future rulings.", answer: false },
+        { id: "t6", num: 6, stage: 1, type: "tf", q: "Substantive law defines the actual rights and duties.", answer: true },
+        { id: "t7", num: 7, stage: 1, type: "tf", q: "Procedural law outlines how to apply rights.", answer: true },
+        { id: "t8", num: 8, stage: 1, type: "tf", q: "Public law applies only to companies.", answer: false },
+        { id: "t9", num: 9, stage: 1, type: "tf", q: "All laws in Egypt are considered international law.", answer: false },
+        { id: "t10", num: 10, stage: 1, type: "tf", q: "Private law includes personal status issues.", answer: true },
+        { id: "t11", num: 11, stage: 1, type: "tf", q: "Criminal law protects society by punishing offenders.", answer: true },
+        { id: "t12", num: 12, stage: 1, type: "tf", q: "Administrative law applies to private contracts.", answer: false },
+        { id: "t13", num: 13, stage: 1, type: "tf", q: "Constitutional law is part of private law.", answer: false },
+        { id: "t14", num: 14, stage: 1, type: "tf", q: "The State Council handles administrative disputes.", answer: true },
+        { id: "t15", num: 15, stage: 1, type: "tf", q: "Public law governs relationships involving the government.", answer: true },
+
+        // Stage 2: Q16 - Q30
+        { id: "t16", num: 16, stage: 2, type: "tf", q: "Civil law regulates public administration.", answer: false },
+        { id: "t17", num: 17, stage: 2, type: "tf", q: "Commercial law includes rules on bankruptcy.", answer: true },
+        { id: "t18", num: 18, stage: 2, type: "tf", q: "Labor law applies only to employers.", answer: false },
+        { id: "t19", num: 19, stage: 2, type: "tf", q: "Personal status laws are often based on religion.", answer: true },
+        { id: "t20", num: 20, stage: 2, type: "tf", q: "A civil dispute may involve property ownership.", answer: true },
+        { id: "t21", num: 21, stage: 2, type: "tf", q: "Every human is a natural legal person.", answer: true },
+        { id: "t22", num: 22, stage: 2, type: "tf", q: "Companies cannot hold legal rights.", answer: false },
+        { id: "t23", num: 23, stage: 2, type: "tf", q: "Legal capacity is the same for all individuals.", answer: false },
+        { id: "t24", num: 24, stage: 2, type: "tf", q: "Children may have limited capacity.", answer: true },
+        { id: "t25", num: 25, stage: 2, type: "tf", q: "Mental incapacity can affect legal actions.", answer: true },
+        { id: "t26", num: 26, stage: 2, type: "tf", q: "Human rights are optional privileges.", answer: false },
+        { id: "t27", num: 27, stage: 2, type: "tf", q: "Human rights are inalienable.", answer: true },
+        { id: "t28", num: 28, stage: 2, type: "tf", q: "Only rich countries must protect human rights.", answer: false },
+        { id: "t29", num: 29, stage: 2, type: "tf", q: "The concept of human rights has evolved over time.", answer: true },
+        { id: "t30", num: 30, stage: 2, type: "tf", q: "Human rights include the right to education.", answer: true },
+
+        // Stage 3: Q31 - Q45
+        { id: "t31", num: 31, stage: 3, type: "tf", q: "Civil rights are second-generation rights.", answer: false },
+        { id: "t32", num: 32, stage: 3, type: "tf", q: "Economic rights require state action.", answer: true },
+        { id: "t33", num: 33, stage: 3, type: "tf", q: "Environmental rights belong to the third generation.", answer: true },
+        { id: "t34", num: 34, stage: 3, type: "tf", q: "The generations of rights are interconnected.", answer: true },
+        { id: "t35", num: 35, stage: 3, type: "tf", q: "First-generation rights include labor rights.", answer: false },
+        { id: "t36", num: 36, stage: 3, type: "tf", q: "The UDHR is enforceable in court.", answer: false },
+        { id: "t37", num: 37, stage: 3, type: "tf", q: "The UDHR influenced international law.", answer: true },
+        { id: "t38", num: 38, stage: 3, type: "tf", q: "All UN members automatically ratify the UDHR.", answer: false },
+        { id: "t39", num: 39, stage: 3, type: "tf", q: "The UDHR protects both civil and economic rights.", answer: true },
+        { id: "t40", num: 40, stage: 3, type: "tf", q: "Eleanor Roosevelt led the drafting committee.", answer: true },
+        { id: "t41", num: 41, stage: 3, type: "tf", q: "ICESCR includes the right to education.", answer: true },
+        { id: "t42", num: 42, stage: 3, type: "tf", q: "All countries must ratify every human rights treaty.", answer: false },
+        { id: "t43", num: 43, stage: 3, type: "tf", q: "UN treaties are often monitored by committees.", answer: true },
+        { id: "t44", num: 44, stage: 3, type: "tf", q: "International treaties override the Constitution.", answer: false },
+        { id: "t45", num: 45, stage: 3, type: "tf", q: "Regional human rights courts exist in Africa and Europe.", answer: true },
+
+        // Stage 4: Q46 - Q60
+        { id: "t46", num: 46, stage: 4, type: "tf", q: "Egypt has no human rights institutions.", answer: false },
+        { id: "t47", num: 47, stage: 4, type: "tf", q: "Citizens can submit complaints through the judiciary.", answer: true },
+        { id: "t48", num: 48, stage: 4, type: "tf", q: "The Constitution protects only civil rights.", answer: false },
+        { id: "t49", num: 49, stage: 4, type: "tf", q: "Egypt ratified several international treaties.", answer: true },
+        { id: "t50", num: 50, stage: 4, type: "tf", q: "Shadow reports may be submitted by civil society.", answer: true },
+        { id: "t51", num: 51, stage: 4, type: "tf", q: "Online privacy is not considered a human right.", answer: false },
+        { id: "t52", num: 52, stage: 4, type: "tf", q: "Climate justice is a growing part of human rights work.", answer: true },
+        { id: "t53", num: 53, stage: 4, type: "tf", q: "Human rights challenges are always the same across time.", answer: false },
+        { id: "t54", num: 54, stage: 4, type: "tf", q: "Refugees have no international legal protection.", answer: false },
+        { id: "t55", num: 55, stage: 4, type: "tf", q: "Women still face gender-based discrimination globally.", answer: true },
+        { id: "t56", num: 56, stage: 4, type: "tf", q: "Law only affects criminal activity.", answer: false },
+        { id: "t57", num: 57, stage: 4, type: "tf", q: "The Constitution is the base of the legal system.", answer: true },
+        { id: "t58", num: 58, stage: 4, type: "tf", q: "Civil and political rights are first-generation rights.", answer: true },
+        { id: "t59", num: 59, stage: 4, type: "tf", q: "Procedural law enforces substantive law.", answer: true },
+        { id: "t60", num: 60, stage: 4, type: "tf", q: "Justice is unrelated to law.", answer: false }
+      ];
+
+      const ALL_QUESTIONS = [...MCQ_BANK, ...TF_BANK];
+      const QUESTION_MAP = new Map(ALL_QUESTIONS.map((q) => [q.id, q]));
+
+      const STAGES = [
+        {
+          id: 1,
+          label: "المرحلة الأولى",
+          title: "مصادر القانون وفروع القانون العام",
+          en: "Sources of Law & Public Law",
+          range: "MCQ 1–15 • T/F 1–15",
+          c1: "#4338ca",
+          c2: "#6366f1"
+        },
+        {
+          id: 2,
+          label: "المرحلة الثانية",
+          title: "القانون الخاص والأهلية ومبادئ حقوق الإنسان",
+          en: "Private Law, Legal Capacity & HR Basics",
+          range: "MCQ 16–30 • T/F 16–30",
+          c1: "#0f766e",
+          c2: "#14b8a6"
+        },
+        {
+          id: 3,
+          label: "المرحلة الثالثة",
+          title: "أجيال حقوق الإنسان والإعلان العالمي والاتفاقيات",
+          en: "Generations of Rights, UDHR & Treaties",
+          range: "MCQ 31–45 • T/F 31–45",
+          c1: "#7c3aed",
+          c2: "#a855f7"
+        },
+        {
+          id: 4,
+          label: "المرحلة الرابعة",
+          title: "حقوق الإنسان في مصر والتحديات المعاصرة",
+          en: "Egypt, Digital/Climate Rights & Law Review",
+          range: "MCQ 46–60 • T/F 46–60",
+          c1: "#b45309",
+          c2: "#f59e0b"
+        }
+      ];
+
+      const MCQ_SUMMARY_KEY = [
+        [1, "B", "Constitution"],
+        [2, "C", "Past court decisions"],
+        [3, "B", "Personal status matters"],
+        [4, "B", "No written law exists"],
+        [5, "D", "Social media"],
+        [6, "C", "Relations between the state and individuals"],
+        [7, "C", "Civil and commercial relations"],
+        [8, "B", "Legal procedures and processes"],
+        [9, "B", "Relations between states"],
+        [10, "B", "Parties involved"],
+        [11, "B", "State structure and powers"],
+        [12, "C", "Activities of public authorities"],
+        [13, "B", "Punishment of offenses"],
+        [14, "C", "Constitutional law"],
+        [15, "B", "State Council courts"],
+        [16, "C", "Property and obligations"],
+        [17, "C", "Business and trade activities"],
+        [18, "B", "Employer-employee relationships"],
+        [19, "B", "Marriage and divorce"],
+        [20, "C", "Islamic Shari’a"],
+        [21, "C", "A human being"],
+        [22, "C", "Juridical person"],
+        [23, "C", "From birth"],
+        [24, "B", "Legal age and mental soundness"],
+        [25, "C", "Mental illness"],
+        [26, "C", "Inherent and universal"],
+        [27, "C", "Universality"],
+        [28, "C", "Law, morality, and international instruments"],
+        [29, "C", "World War II"],
+        [30, "C", "All human beings"],
+        [31, "C", "Civil and political freedoms"],
+        [32, "B", "Second generation"],
+        [33, "C", "Third-gen collective right"],
+        [34, "C", "Right to education"],
+        [35, "C", "Address global and group interests"],
+        [36, "A", "1948"],
+        [37, "C", "A moral and political document"],
+        [38, "C", "30"],
+        [39, "C", "Many constitutions and treaties"],
+        [40, "B", "Human dignity, freedom, and equality"],
+        [41, "B", "Political and civil rights"],
+        [42, "C", "Economic, social, and cultural rights"],
+        [43, "B", "Women's rights"],
+        [44, "B", "Regional human rights agreement"],
+        [45, "B", "Ratified"],
+        [46, "B", "Treaties become law when ratified"],
+        [47, "B", "2014"],
+        [48, "C", "2003"],
+        [49, "C", "National courts"],
+        [50, "C", "Monitoring and raising awareness"],
+        [51, "C", "Human rights in the digital age"],
+        [52, "B", "Legal protection and shelter"],
+        [53, "B", "Health and life"],
+        [54, "B", "CEDAW and national laws"],
+        [55, "C", "Third-generation rights"],
+        [56, "B", "General, binding rules enforced by the state"],
+        [57, "C", "Universal and indivisible"],
+        [58, "B", "Basic rights and duties"],
+        [59, "B", "Laws apply to everyone equally"],
+        [60, "C", "Protect freedoms and settle disputes"]
+      ];
+
+      const STORAGE_KEY = "hr_law_exam_v2";
+      const LEGACY_STORAGE_KEY = "hr_law_exam_v1";
+      const LETTERS = ["A", "B", "C", "D"];
+
+      /* =====================================================================
+         STATE MANAGEMENT
+         ===================================================================== */
+      function defaultState() {
+        return {
+          theme: "light",
+          prefs: {
+            mode: "exam",          // "exam" | "practice"
+            shuffleQuestions: false, // default: exact PDF order
+            shuffleOptions: false,   // default: exact PDF option order (A–D)
+            timerMode: "stopwatch"   // "off" | "stopwatch" | "countdown"
+          },
+          results: {},    // key: "s1_mcq", "s1_tf", "s1_full", ..., "final_all"
+          drafts: {},     // key -> active session snapshot
+          mistakes: []    // array of question ids missed in most recent attempts
+        };
+      }
+
+      function loadState() {
+        try {
+          const base = defaultState();
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              ...base,
+              ...parsed,
+              prefs: { ...base.prefs, ...(parsed.prefs || {}) },
+              results: parsed.results && typeof parsed.results === "object" ? parsed.results : {},
+              drafts: parsed.drafts && typeof parsed.drafts === "object" ? parsed.drafts : {},
+              mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes.filter((id) => QUESTION_MAP.has(id)) : []
+            };
+          }
+          // Migrate progress from v1 while resetting ordering defaults to exact PDF order
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            const migrated = {
+              ...base,
+              theme: legacy.theme || base.theme,
+              prefs: {
+                ...base.prefs,
+                mode: (legacy.prefs && legacy.prefs.mode) || base.prefs.mode,
+                timerMode: (legacy.prefs && legacy.prefs.timerMode) || base.prefs.timerMode,
+                shuffleQuestions: false,
+                shuffleOptions: false
+              },
+              results: legacy.results && typeof legacy.results === "object" ? legacy.results : {},
+              drafts: {},
+              mistakes: Array.isArray(legacy.mistakes) ? legacy.mistakes.filter((id) => QUESTION_MAP.has(id)) : []
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+          return base;
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let currentView = "home";
+      let session = null;
+      let lastResult = null;
+      let reviewFilter = "all";
+      let timerInterval = null;
+      let toastTimeout = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignore storage quota / privacy mode errors
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const btn = document.getElementById("themeBtn");
+        if (!btn) return;
+        btn.innerHTML = state.theme === "dark"
+          ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
+          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+        btn.title = state.theme === "dark" ? "التبديل للوضع الفاتح" : "التبديل للوضع الداكن";
+      }
+
+      /* =====================================================================
+         HELPERS
+         ===================================================================== */
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function sortPdfOrder(ids) {
+        return ids.slice().sort((a, b) => {
+          const qa = QUESTION_MAP.get(a);
+          const qb = QUESTION_MAP.get(b);
+          if (qa.type !== qb.type) return qa.type === "mcq" ? -1 : 1;
+          return qa.num - qb.num;
+        });
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        const mm = String(m).padStart(2, "0");
+        const rr = String(r).padStart(2, "0");
+        return h > 0 ? `${h}:${mm}:${rr}` : `${mm}:${rr}`;
+      }
+
+      function stageKey(stageId, part) {
+        return `s${stageId}_${part}`;
+      }
+
+      function isFullStageUnlocked(stageId) {
+        return Boolean(state.results[stageKey(stageId, "mcq")] && state.results[stageKey(stageId, "tf")]);
+      }
+
+      function isFinalExamUnlocked() {
+        return STAGES.every((st) => Boolean(state.results[stageKey(st.id, "full")]));
+      }
+
+      function scoreTone(pct) {
+        if (pct >= 80) return "";
+        if (pct >= 50) return "mid";
+        return "low";
+      }
+
+      function gradeInfo(pct) {
+        if (pct >= 90) return { label: "ممتاز جداً! 🏆", sub: "أداء رائع وإتقان عالٍ جداً للمحتوى.", color: "var(--success)" };
+        if (pct >= 80) return { label: "جيد جداً! 👏", sub: "نتيجة قوية، فاضل لمسة بسيطة وتقفل الدرجة.", color: "var(--success)" };
+        if (pct >= 65) return { label: "جيد 👍", sub: "ماشي كويس، راجع الأخطاء عشان تثبت المعلومة.", color: "var(--primary)" };
+        if (pct >= 50) return { label: "مقبول 💪", sub: "بداية كويسة، أعد المحاولة بعد مراجعة الإجابات الغلط.", color: "var(--warning)" };
+        return { label: "تحتاج مراجعة 📚", sub: "ولا يهمك! راجع الأسئلة الغلط وجرّب وضع التصحيح الفوري.", color: "var(--error)" };
+      }
+
+      function showToast(msg) {
+        const root = document.getElementById("toastRoot");
+        root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          root.innerHTML = "";
+        }, 2800);
+      }
+
+      function openModal({ title, body, confirmText = "تأكيد", cancelText = "إلغاء", danger = false, onConfirm }) {
+        const root = document.getElementById("modalRoot");
+        root.innerHTML = `
+          <div class="modal-backdrop" id="modalBackdrop">
+            <div class="modal-card" role="dialog" aria-modal="true">
+              <h3 class="modal-title">${esc(title)}</h3>
+              <p class="modal-body">${body}</p>
+              <div class="modal-actions">
+                <button type="button" class="btn-outline" id="modalCancel">${esc(cancelText)}</button>
+                <button type="button" class="${danger ? "btn-danger" : "btn-primary"}" id="modalConfirm">${esc(confirmText)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        const close = () => { root.innerHTML = ""; };
+        document.getElementById("modalCancel").addEventListener("click", close);
+        document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+          if (e.target.id === "modalBackdrop") close();
+        });
+        document.getElementById("modalConfirm").addEventListener("click", () => {
+          close();
+          if (onConfirm) onConfirm();
+        });
+      }
+
+      function setView(view) {
+        currentView = view;
+        document.getElementById("viewHome").classList.toggle("hidden", view !== "home");
+        document.getElementById("viewQuiz").classList.toggle("hidden", view !== "quiz");
+        document.getElementById("viewResults").classList.toggle("hidden", view !== "results");
+        if (view !== "quiz") stopTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* =====================================================================
+         TIMER
+         ===================================================================== */
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (!session || session.timerMode === "off") return;
+        timerInterval = setInterval(() => {
+          if (!session || currentView !== "quiz") {
+            stopTimer();
+            return;
+          }
+          session.elapsed += 1;
+          updateTimerBadge();
+          saveDraft();
+
+          if (session.timerMode === "countdown" && session.timeLimit > 0 && session.elapsed >= session.timeLimit) {
+            stopTimer();
+            showToast("انتهى الوقت! تم تسليم الامتحان تلقائياً.");
+            finalizeQuiz(true);
+          }
+        }, 1000);
+      }
+
+      function updateTimerBadge() {
+        const el = document.getElementById("timerBadge");
+        if (!el || !session) return;
+        if (session.timerMode === "countdown") {
+          const left = Math.max(0, session.timeLimit - session.elapsed);
+          el.querySelector("span").textContent = formatTime(left);
+          el.classList.toggle("urgent", left <= 60);
+        } else {
+          el.querySelector("span").textContent = formatTime(session.elapsed);
+          el.classList.remove("urgent");
+        }
+      }
+
+      /* =====================================================================
+         HOME VIEW
+         ===================================================================== */
+      function renderHome() {
+        const el = document.getElementById("viewHome");
+
+        const totalSlots = 12; // 4 stages * (mcq + tf + full)
+        let doneSlots = 0;
+        let completedStages = 0;
+        let pctSum = 0;
+        let bestPct = null;
+
+        STAGES.forEach((st) => {
+          const rMcq = state.results[stageKey(st.id, "mcq")];
+          const rTf = state.results[stageKey(st.id, "tf")];
+          const rFull = state.results[stageKey(st.id, "full")];
+          [rMcq, rTf, rFull].forEach((r) => {
+            if (r) {
+              doneSlots += 1;
+              pctSum += r.bestPct;
+              if (bestPct === null || r.bestPct > bestPct) bestPct = r.bestPct;
+            }
+          });
+          if (rFull) completedStages += 1;
+        });
+
+        const avgPct = doneSlots > 0 ? Math.round(pctSum / doneSlots) : 0;
+        const overallPct = Math.round((doneSlots / totalSlots) * 100);
+        const finalUnlocked = isFinalExamUnlocked();
+        const finalRes = state.results["final_all"];
+        const finalDraft = state.drafts["final_all"];
+        const mistakesCount = state.mistakes.length;
+
+        const stagesHtml = STAGES.map((st) => {
+          const kMcq = stageKey(st.id, "mcq");
+          const kTf = stageKey(st.id, "tf");
+          const kFull = stageKey(st.id, "full");
+          const rMcq = state.results[kMcq];
+          const rTf = state.results[kTf];
+          const rFull = state.results[kFull];
+          const dMcq = state.drafts[kMcq];
+          const dTf = state.drafts[kTf];
+          const dFull = state.drafts[kFull];
+          const unlocked = Boolean(rMcq && rTf);
+
+          let doneCount = (rMcq ? 1 : 0) + (rTf ? 1 : 0) + (rFull ? 1 : 0);
+          let stProg = Math.round((doneCount / 3) * 100);
+
+          let chipClass = "";
+          let chipText = "لم تبدأ";
+          if (rFull) {
+            chipClass = "done";
+            chipText = "مكتملة ✓";
+          } else if (unlocked) {
+            chipClass = "ready";
+            chipText = "الشامل مفتوح!";
+          } else if (rMcq || rTf || dMcq || dTf) {
+            chipClass = "progress";
+            chipText = "قيد التقدم";
+          }
+
+          const renderPartCard = (part, label, tag, countLabel, res, draft) => {
+            const cls = res ? "done" : draft ? "has-draft" : "";
+            const ansCount = draft ? Object.keys(draft.answers || {}).length : 0;
+            const totalQ = 15;
+            let bottomLeft = `<span>${countLabel}</span>`;
+            let bottomRight = `<span class="part-cta">ابدأ ←</span>`;
+            if (draft) {
+              bottomLeft = `<span style="color:var(--warning);font-weight:700;">مسودة (${ansCount}/${totalQ})</span>`;
+              bottomRight = `<span class="part-cta">استكمال ←</span>`;
+            } else if (res) {
+              bottomLeft = `<span class="part-score ${scoreTone(res.bestPct)}">أفضل: ${res.bestScore}/${res.total} (${res.bestPct}%)</span>`;
+              bottomRight = `<span class="part-cta">أعد الحل</span>`;
+            }
+
+            return `
+              <button type="button" class="part-btn ${cls}" data-start="${st.id}" data-part="${part}">
+                <div class="part-top">
+                  <span class="part-name">${res ? "✓ " : ""}${label}</span>
+                  <span class="part-type-tag ltr">${tag}</span>
+                </div>
+                <div class="part-bottom">
+                  ${bottomLeft}
+                  ${bottomRight}
+                </div>
+              </button>
+            `;
+          };
+
+          let fullBtnHtml = "";
+          if (!unlocked) {
+            fullBtnHtml = `
+              <button type="button" class="full-stage-btn locked" disabled title="أكمل الـ MCQ والـ True/False أولاً لفتح هذا الاختبار">
+                <div class="full-stage-left">
+                  <div class="full-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </div>
+                  <div>
+                    <div class="full-title">امتحان المرحلة الكامل (30 سؤال)</div>
+                    <div class="full-desc">
+                      <span>يُفتح بعد حل الجزأين:</span>
+                      <span class="req-pill ${rMcq ? "ok" : ""}">${rMcq ? "✓" : "○"} MCQ</span>
+                      <span class="req-pill ${rTf ? "ok" : ""}">${rTf ? "✓" : "○"} True / False</span>
+                    </div>
+                  </div>
+                </div>
+                <span style="font-size:0.78rem;font-weight:700;">مغلق</span>
+              </button>
+            `;
+          } else if (rFull && !dFull) {
+            fullBtnHtml = `
+              <button type="button" class="full-stage-btn done" data-start="${st.id}" data-part="full">
+                <div class="full-stage-left">
+                  <div class="full-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <div class="full-title">امتحان المرحلة الكامل (30 سؤال)</div>
+                    <div class="full-desc">
+                      <span class="part-score ${scoreTone(rFull.bestPct)}">أفضل نتيجة: ${rFull.bestScore}/${rFull.total} (${rFull.bestPct}%)</span>
+                      <span>• ${rFull.attempts} محاولة</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="full-action-badge">إعادة الحل</span>
+              </button>
+            `;
+          } else {
+            const draftLabel = dFull ? `استكمال (${Object.keys(dFull.answers || {}).length}/30)` : "ابدأ الآن ←";
+            fullBtnHtml = `
+              <button type="button" class="full-stage-btn unlocked" data-start="${st.id}" data-part="full">
+                <div class="full-stage-left">
+                  <div class="full-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </div>
+                  <div>
+                    <div class="full-title">امتحان المرحلة الكامل (30 سؤال)</div>
+                    <div class="full-desc">${dFull ? "لديك محاولة غير مكتملة محفوظة" : "15 MCQ + 15 True/False معاً!"}</div>
+                  </div>
+                </div>
+                <span class="full-action-badge">${draftLabel}</span>
+              </button>
+            `;
+          }
+
+          return `
+            <article class="stage-card ${rFull ? "completed" : ""}" style="--stage-c1:${st.c1};--stage-c2:${st.c2};">
+              <div class="stage-header">
+                <div>
+                  <div class="stage-badge">${st.label}</div>
+                  <h3 class="stage-title">${st.title}</h3>
+                  <p class="stage-en ltr">${st.en}</p>
+                </div>
+                <span class="status-chip ${chipClass}">${chipText}</span>
+              </div>
+
+              <div class="stage-meta">
+                <span class="ltr">${st.range}</span>
+                <div class="stage-progress-bar">
+                  <div class="stage-progress-fill" style="width:${stProg}%"></div>
+                </div>
+                <span>${doneCount}/3</span>
+              </div>
+
+              <div class="parts-list">
+                <div class="parts-row-pair">
+                  ${renderPartCard("mcq", "اختيار من متعدد", "15 MCQ", "15 سؤال", rMcq, dMcq)}
+                  ${renderPartCard("tf", "صح وغلط", "15 T/F", "15 سؤال", rTf, dTf)}
+                </div>
+                ${fullBtnHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        el.innerHTML = `
+          <section class="hero-card">
+            <div class="hero-top">
+              <div>
+                <h2 class="hero-title">منصة الامتحان التفاعلية — 4 مراحل منظمة</h2>
+                <p class="hero-desc">
+                  كل مرحلة تحتوي على <strong>15 سؤال MCQ</strong> و<strong>15 سؤال True/False</strong> بنفس <strong>ترتيب ملف الـ PDF</strong> بالضبط.
+                  حل كل جزء لوحده أولاً لفتح <strong>امتحان المرحلة الكامل (30 سؤال)</strong> — وتقدر تغيّر ترتيب الأسئلة أو ترتيب الإجابات بمزاجك قبل الامتحان أو جواه!
+                </p>
+                <div class="overall-progress-wrap">
+                  <div class="overall-progress-head">
+                    <span>التقدم الكلي في الاختبارات</span>
+                    <span>${doneSlots} / ${totalSlots} اختبار (${overallPct}%)</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${overallPct}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <div class="stat-value">${completedStages}/4</div>
+                  <div class="stat-label">مراحل مكتملة</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">${doneSlots > 0 ? avgPct + "%" : "—"}</div>
+                  <div class="stat-label">متوسط الدرجات</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">${bestPct !== null ? bestPct + "%" : "—"}</div>
+                  <div class="stat-label">أعلى درجة</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="prefs-bar">
+              <span class="prefs-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                إعدادات الامتحان:
+              </span>
+
+              <div class="seg-control" role="group" aria-label="نظام التصحيح">
+                <button type="button" class="seg-btn ${state.prefs.mode === "exam" ? "active" : ""}" data-pref-mode="exam">وضع الامتحان (النتيجة في النهاية)</button>
+                <button type="button" class="seg-btn ${state.prefs.mode === "practice" ? "active" : ""}" data-pref-mode="practice">تصحيح فوري</button>
+              </div>
+
+              <div class="pref-group">
+                <span class="pref-group-label">ترتيب الأسئلة:</span>
+                <div class="seg-control" role="group" aria-label="ترتيب الأسئلة">
+                  <button type="button" class="seg-btn ${!state.prefs.shuffleQuestions ? "active" : ""}" data-pref-qorder="pdf">بنفس ترتيب الـ PDF</button>
+                  <button type="button" class="seg-btn ${state.prefs.shuffleQuestions ? "active" : ""}" data-pref-qorder="shuffle">خلط عشوائي</button>
+                </div>
+              </div>
+
+              <div class="pref-group">
+                <span class="pref-group-label">ترتيب الإجابات:</span>
+                <div class="seg-control" role="group" aria-label="ترتيب الإجابات">
+                  <button type="button" class="seg-btn ${!state.prefs.shuffleOptions ? "active" : ""}" data-pref-oorder="pdf">بنفس ترتيب الـ PDF</button>
+                  <button type="button" class="seg-btn ${state.prefs.shuffleOptions ? "active" : ""}" data-pref-oorder="shuffle">خلط عشوائي</button>
+                </div>
+              </div>
+
+              <div class="seg-control" role="group" aria-label="المؤقت">
+                <button type="button" class="seg-btn ${state.prefs.timerMode === "stopwatch" ? "active" : ""}" data-pref-timer="stopwatch">عداد تصاعدي</button>
+                <button type="button" class="seg-btn ${state.prefs.timerMode === "countdown" ? "active" : ""}" data-pref-timer="countdown">مؤقت تنازلي</button>
+                <button type="button" class="seg-btn ${state.prefs.timerMode === "off" ? "active" : ""}" data-pref-timer="off">بدون مؤقت</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">المراحل الأربع (120 سؤال)</h2>
+              <p class="section-sub">تقدمك يُحفظ تلقائياً على جهازك حتى لو أغلقت الصفحة.</p>
+            </div>
+          </div>
+
+          <section class="stages-grid">${stagesHtml}</section>
+
+          <section class="extras-grid">
+            <div class="extra-card">
+              <div class="extra-info">
+                <div class="extra-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                </div>
+                <div>
+                  <h3 class="extra-title">الامتحان الشامل النهائي (120 سؤال)</h3>
+                  <p class="extra-desc">
+                    ${finalUnlocked
+                      ? (finalRes ? `مفتوح ✓ • أفضل نتيجة: ${finalRes.bestScore}/${finalRes.total} (${finalRes.bestPct}%)` : "جاهز! 60 MCQ + 60 True/False معاً")
+                      : `يُفتح بعد إتمام الامتحانات الكاملة للمراحل الأربع (${completedStages}/4)`}
+                  </p>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" id="startFinalBtn" ${finalUnlocked ? "" : "disabled"}>
+                ${finalUnlocked ? (finalDraft ? `استكمال (${Object.keys(finalDraft.answers || {}).length}/120)` : "ابدأ الامتحان النهائي") : "مغلق 🔒"}
+              </button>
+            </div>
+
+            <div class="extra-card">
+              <div class="extra-info">
+                <div class="extra-icon warn">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                </div>
+                <div>
+                  <h3 class="extra-title">تدريب على الأخطاء المحفوظة</h3>
+                  <p class="extra-desc">
+                    ${mistakesCount > 0 ? `لديك ${mistakesCount} سؤال أخطأت فيها سابقاً وتحتاج تثبيت.` : "لا توجد أخطاء مسجلة حالياً — استمر!"}
+                  </p>
+                </div>
+              </div>
+              <button type="button" class="btn-outline" id="startMistakesBtn" ${mistakesCount > 0 ? "" : "disabled"}>
+                ${mistakesCount > 0 ? `راجع (${mistakesCount}) سؤال` : "لا توجد أخطاء"}
+              </button>
+            </div>
+          </section>
+
+          <section class="keywords-card">
+            <h3 class="keywords-heading">
+              <span class="keywords-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+              </span>
+              <span>أول ما تشوف الكلمات دي في الجملة اعرف إن الجملة دي غلط</span>
+            </h3>
+            <div class="keywords-table-wrap">
+              <table class="keywords-table">
+                <thead>
+                  <tr>
+                    <th colspan="4">English</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Never</td>
+                    <td>Only</td>
+                    <td>Always</td>
+                    <td>All</td>
+                  </tr>
+                  <tr>
+                    <td>Every</td>
+                    <td>No</td>
+                    <td>Not</td>
+                    <td>Cannot</td>
+                  </tr>
+                  <tr>
+                    <td>None</td>
+                    <td>Must</td>
+                    <td>Automatically</td>
+                    <td>Unrelated</td>
+                  </tr>
+                  <tr>
+                    <td>Optional</td>
+                    <td>Same</td>
+                    <td>Exclusively</td>
+                    <td>Completely</td>
+                  </tr>
+                  <tr>
+                    <td>Entirely</td>
+                    <td>Regardless</td>
+                    <td class="empty"></td>
+                    <td class="empty"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="answer-key-card">
+            <div class="answer-key-heading">
+              <h3 class="answer-key-title">
+                <span class="answer-key-badge" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+                </span>
+                <span>ملخص إجابات الـ MCQ (1–60)</span>
+              </h3>
+              <span class="answer-key-meta">6 أعمدة × 10 صفوف</span>
+            </div>
+            <div class="answer-key-wrap">
+              <table class="answer-key-table">
+                <tbody>
+                  ${Array.from({ length: 10 }, (_, rowIdx) => {
+                    const cells = MCQ_SUMMARY_KEY.slice(rowIdx * 6, rowIdx * 6 + 6).map(([num, letter, txt]) => `
+                      <td>
+                        <div class="ak-cell-top">
+                          <span class="ak-num">${num}.</span>
+                          <span class="ak-letter ${letter}">${letter}</span>
+                        </div>
+                        <span class="ak-text">${esc(txt)}</span>
+                      </td>
+                    `).join("");
+                    return `<tr>${cells}</tr>`;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+
+        // Bind prefs
+        el.querySelectorAll("[data-pref-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.prefs.mode = btn.dataset.prefMode;
+            saveState();
+            renderHome();
+          });
+        });
+
+        el.querySelectorAll("[data-pref-timer]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.prefs.timerMode = btn.dataset.prefTimer;
+            saveState();
+            renderHome();
+          });
+        });
+
+        el.querySelectorAll("[data-pref-qorder]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.prefs.shuffleQuestions = btn.dataset.prefQorder === "shuffle";
+            saveState();
+            renderHome();
+          });
+        });
+
+        el.querySelectorAll("[data-pref-oorder]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.prefs.shuffleOptions = btn.dataset.prefOorder === "shuffle";
+            saveState();
+            renderHome();
+          });
+        });
+
+        // Bind stage starts
+        el.querySelectorAll("[data-start]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const stId = Number(btn.dataset.start);
+            const part = btn.dataset.part;
+            startStageQuiz(stId, part);
+          });
+        });
+
+        const finalBtn = document.getElementById("startFinalBtn");
+        if (finalBtn && !finalBtn.disabled) {
+          finalBtn.addEventListener("click", startFinalExam);
+        }
+
+        const mistakesBtn = document.getElementById("startMistakesBtn");
+        if (mistakesBtn && !mistakesBtn.disabled) {
+          mistakesBtn.addEventListener("click", () => startCustomMistakeQuiz(state.mistakes.slice()));
+        }
+      }
+
+      /* =====================================================================
+         STARTING QUIZZES
+         ===================================================================== */
+      function buildSession({ key, title, subtitle, stageId, part, questions, isCustom = false }) {
+        const baseIds = sortPdfOrder(questions.map((q) => q.id));
+        const orderedIds = state.prefs.shuffleQuestions ? shuffle(baseIds) : baseIds;
+
+        const optionOrders = {};
+        orderedIds.forEach((id) => {
+          const q = QUESTION_MAP.get(id);
+          if (q.type === "mcq") {
+            optionOrders[q.id] = state.prefs.shuffleOptions ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3];
+          }
+        });
+
+        // Countdown allocation: 45s per question, nicely rounded to minutes (min 5 min)
+        const timeLimit = Math.max(5, Math.ceil((orderedIds.length * 45) / 60)) * 60;
+
+        return {
+          key,
+          title,
+          subtitle,
+          stageId,
+          part,
+          isCustom,
+          mode: state.prefs.mode,
+          timerMode: state.prefs.timerMode,
+          questionsShuffled: state.prefs.shuffleQuestions,
+          optionsShuffled: state.prefs.shuffleOptions,
+          timeLimit,
+          elapsed: 0,
+          questionIds: orderedIds,
+          optionOrders,
+          answers: {}, // qId -> option index (original index 0..3) or boolean (true/false)
+          flags: [],   // array of qIds
+          index: 0
+        };
+      }
+
+      function saveDraft() {
+        if (!session || session.isCustom) return;
+        state.drafts[session.key] = session;
+        saveState();
+      }
+
+      function startStageQuiz(stageId, part) {
+        if (part === "full" && !isFullStageUnlocked(stageId)) {
+          showToast("يجب حل أسئلة الـ MCQ والـ True/False أولاً لفتح امتحان المرحلة الكامل.");
+          return;
+        }
+        const st = STAGES.find((s) => s.id === stageId);
+        const key = stageKey(stageId, part);
+
+        if (state.drafts[key]) {
+          session = state.drafts[key];
+          setView("quiz");
+          renderQuiz();
+          startTimer();
+          showToast("تم استكمال محاولتك المحفوظة.");
+          return;
+        }
+
+        let questions = [];
+        let title = "";
+        if (part === "mcq") {
+          questions = MCQ_BANK.filter((q) => q.stage === stageId);
+          title = `${st.label} — اختيار من متعدد (15 MCQ)`;
+        } else if (part === "tf") {
+          questions = TF_BANK.filter((q) => q.stage === stageId);
+          title = `${st.label} — صح وغلط (15 True / False)`;
+        } else {
+          questions = [
+            ...MCQ_BANK.filter((q) => q.stage === stageId),
+            ...TF_BANK.filter((q) => q.stage === stageId)
+          ];
+          title = `${st.label} — الامتحان الكامل (30 سؤال)`;
+        }
+
+        session = buildSession({
+          key,
+          title,
+          subtitle: st.en,
+          stageId,
+          part,
+          questions
+        });
+        saveDraft();
+        setView("quiz");
+        renderQuiz();
+        startTimer();
+      }
+
+      function startFinalExam() {
+        if (!isFinalExamUnlocked()) {
+          showToast("أكمل المراحل الأربع أولاً لفتح الامتحان الشامل النهائي.");
+          return;
+        }
+        const key = "final_all";
+        if (state.drafts[key]) {
+          session = state.drafts[key];
+          setView("quiz");
+          renderQuiz();
+          startTimer();
+          return;
+        }
+        session = buildSession({
+          key,
+          title: "الامتحان الشامل النهائي (120 سؤال)",
+          subtitle: "60 MCQ + 60 True / False — All 4 Stages",
+          stageId: null,
+          part: "final",
+          questions: ALL_QUESTIONS
+        });
+        saveDraft();
+        setView("quiz");
+        renderQuiz();
+        startTimer();
+      }
+
+      function startCustomMistakeQuiz(ids, label = "مراجعة الأخطاء") {
+        const qs = ids.map((id) => QUESTION_MAP.get(id)).filter(Boolean);
+        if (!qs.length) return;
+        session = buildSession({
+          key: "custom_mistakes",
+          title: `${label} (${qs.length} سؤال)`,
+          subtitle: "Targeted Mistake Practice",
+          stageId: null,
+          part: "custom",
+          questions: qs,
+          isCustom: true
+        });
+        setView("quiz");
+        renderQuiz();
+        startTimer();
+      }
+
+      /* =====================================================================
+         QUIZ VIEW
+         ===================================================================== */
+      function renderQuiz() {
+        if (!session) return;
+        const el = document.getElementById("viewQuiz");
+        const qId = session.questionIds[session.index];
+        const q = QUESTION_MAP.get(qId);
+        const total = session.questionIds.length;
+        const answeredCount = Object.keys(session.answers).length;
+        const remainingCount = total - answeredCount;
+        const progressPct = Math.round(((session.index + 1) / total) * 100);
+        const userAns = session.answers[q.id];
+        const hasAns = userAns !== undefined;
+        const isPracticeLocked = session.mode === "practice" && hasAns;
+        const isFlagged = session.flags.includes(q.id);
+        const isCorrect = hasAns && userAns === q.answer;
+
+        let optionsHtml = "";
+        if (q.type === "mcq") {
+          const order = session.optionOrders[q.id] || [0, 1, 2, 3];
+          optionsHtml = `<div class="options-list">` + order.map((origIdx, dispIdx) => {
+            const selected = userAns === origIdx;
+            let cls = "";
+            if (isPracticeLocked) {
+              if (origIdx === q.answer) cls = "correct";
+              else if (selected) cls = "wrong";
+            } else if (selected) {
+              cls = "selected";
+            }
+            return `
+              <button type="button" class="option-btn ${cls}" data-pick="${origIdx}" ${isPracticeLocked ? "disabled" : ""}>
+                <span class="option-letter">${LETTERS[dispIdx]}</span>
+                <span class="option-text">${esc(q.options[origIdx])}</span>
+              </button>
+            `;
+          }).join("") + `</div>`;
+        } else {
+          const tfChoice = (val, label, sym) => {
+            const selected = userAns === val;
+            let cls = "tf-card";
+            if (isPracticeLocked) {
+              if (val === q.answer) cls += " correct";
+              else if (selected) cls += " wrong";
+            } else if (selected) {
+              cls += " selected";
+            }
+            return `
+              <button type="button" class="option-btn ${cls}" data-pick="${val}" ${isPracticeLocked ? "disabled" : ""}>
+                <span class="option-letter">${sym}</span>
+                <span class="option-text">${label}</span>
+              </button>
+            `;
+          };
+          optionsHtml = `<div class="options-tf-grid">${tfChoice(true, "True", "T")}${tfChoice(false, "False", "F")}</div>`;
+        }
+
+        let feedbackHtml = "";
+        if (isPracticeLocked) {
+          let rightText = "";
+          if (q.type === "mcq") {
+            const order = session.optionOrders[q.id] || [0, 1, 2, 3];
+            const disp = order.indexOf(q.answer);
+            rightText = `${LETTERS[disp]} — ${q.options[q.answer]}`;
+          } else {
+            rightText = q.answer ? "True" : "False";
+          }
+          feedbackHtml = `
+            <div class="instant-feedback ${isCorrect ? "correct" : "wrong"}">
+              <span>${isCorrect ? "✓ إجابة صحيحة! أحسنت." : "✗ إجابة غير صحيحة."}</span>
+              <span class="ltr">Answer: ${esc(rightText)}</span>
+            </div>
+          `;
+        }
+
+        const navCells = session.questionIds.map((id, idx) => {
+          const qItem = QUESTION_MAP.get(id);
+          const ans = session.answers[id];
+          const cls = ["nav-cell"];
+          if (idx === session.index) cls.push("current");
+          if (ans !== undefined) {
+            if (session.mode === "practice") {
+              cls.push(ans === qItem.answer ? "practice-correct" : "practice-wrong");
+            } else {
+              cls.push("answered");
+            }
+          }
+          if (session.flags.includes(id)) cls.push("flagged");
+          return `<button type="button" class="${cls.join(" ")}" data-jump="${idx}" title="سؤال ${idx + 1}">${idx + 1}</button>`;
+        }).join("");
+
+        const timerDisplay = session.timerMode === "countdown"
+          ? formatTime(Math.max(0, session.timeLimit - session.elapsed))
+          : formatTime(session.elapsed);
+
+        const isLast = session.index === total - 1;
+        const hasMcq = session.questionIds.some((id) => QUESTION_MAP.get(id).type === "mcq");
+        const qShuffled = Boolean(session.questionsShuffled);
+        const oShuffled = Boolean(session.optionsShuffled);
+
+        el.innerHTML = `
+          <div class="quiz-topbar">
+            <div class="quiz-topbar-row">
+              <div class="quiz-title-wrap">
+                <button type="button" class="icon-btn" id="backToHomeBtn" title="العودة للمراحل مع حفظ المحاولة">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                  <span>المراحل</span>
+                </button>
+                <div>
+                  <h2 class="quiz-heading">${esc(session.title)}</h2>
+                  <p class="quiz-sub ltr">${esc(session.subtitle)} • ${session.mode === "practice" ? "Practice Mode" : "Exam Mode"}</p>
+                </div>
+              </div>
+
+              <div class="quiz-status-pills">
+                <span class="pill-metric">سؤال ${session.index + 1} / ${total}</span>
+                <span class="pill-metric">تم حل: ${answeredCount}</span>
+                ${session.timerMode !== "off" ? `
+                  <span class="pill-metric ${session.timerMode === "countdown" && session.timeLimit - session.elapsed <= 60 ? "urgent" : ""}" id="timerBadge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>${timerDisplay}</span>
+                  </span>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="quiz-order-bar">
+              <div class="order-group">
+                <span class="order-label">ترتيب الأسئلة:</span>
+                <div class="seg-control compact" role="group" aria-label="تغيير ترتيب الأسئلة">
+                  <button type="button" class="seg-btn ${!qShuffled ? "active" : ""}" id="qOrderPdfBtn">ترتيب الـ PDF</button>
+                  <button type="button" class="seg-btn ${qShuffled ? "active" : ""}" id="qOrderShuffleBtn">${qShuffled ? "إعادة خلط ↻" : "خلط عشوائي"}</button>
+                </div>
+              </div>
+
+              ${hasMcq ? `
+                <div class="order-group">
+                  <span class="order-label">ترتيب الإجابات (A–D):</span>
+                  <div class="seg-control compact" role="group" aria-label="تغيير ترتيب الإجابات">
+                    <button type="button" class="seg-btn ${!oShuffled ? "active" : ""}" id="oOrderPdfBtn">ترتيب الـ PDF</button>
+                    <button type="button" class="seg-btn ${oShuffled ? "active" : ""}" id="oOrderShuffleBtn">${oShuffled ? "إعادة خلط ↻" : "خلط عشوائي"}</button>
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${progressPct}%"></div>
+            </div>
+          </div>
+
+          <div class="quiz-layout">
+            <section class="question-card">
+              <div class="q-header">
+                <div class="q-badges">
+                  <span class="q-num-badge">سؤال ${session.index + 1}</span>
+                  <span class="q-type-badge ${q.type === "tf" ? "tf" : ""}">${q.type === "mcq" ? `MCQ • PDF #${q.num}` : `True / False • PDF #${q.num}`}</span>
+                </div>
+                <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" id="flagBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFlagged ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+                  <span>${isFlagged ? "معلّم للمراجعة" : "علّم للمراجعة"}</span>
+                </button>
+              </div>
+
+              <h3 class="q-prompt ltr">${esc(q.q)}</h3>
+              ${optionsHtml}
+              ${feedbackHtml}
+
+              <div class="q-footer">
+                <div class="q-footer-group">
+                  <button type="button" class="btn-outline" id="prevBtn" ${session.index === 0 ? "disabled" : ""}>السابق</button>
+                  ${hasAns && !isPracticeLocked ? `<button type="button" class="icon-btn" id="clearAnsBtn">مسح الاختيار</button>` : ""}
+                </div>
+                <div class="q-footer-group">
+                  ${isLast
+                    ? `<button type="button" class="btn-success" id="finishBtn">تسليم الامتحان والتصحيح ✓</button>`
+                    : `<button type="button" class="btn-primary" id="nextBtn">التالي ←</button>`
+                  }
+                </div>
+              </div>
+
+              <div class="kbd-hint">
+                <span>اختصارات:</span>
+                ${q.type === "mcq" ? `<kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> للاختيار` : `<kbd>T</kbd> / <kbd>F</kbd> للاختيار`}
+                <span>• <kbd>Enter</kbd> للتالي</span>
+                <span>• <kbd>←</kbd> <kbd>→</kbd> للتنقل</span>
+                <span>• <kbd>M</kbd> للتمييز للمراجعة</span>
+              </div>
+            </section>
+
+            <aside class="nav-panel">
+              <div class="nav-panel-title">
+                <span>خريطة الأسئلة</span>
+                <span style="font-size:0.78rem;color:var(--text-soft);">${answeredCount}/${total}</span>
+              </div>
+              <div class="nav-grid">${navCells}</div>
+              <div class="nav-legend">
+                <span class="legend-item"><span class="legend-dot ans"></span> تم الحل</span>
+                <span class="legend-item"><span class="legend-dot"></span> لم يُحل</span>
+                <span class="legend-item"><span class="legend-dot flg"></span> للمراجعة</span>
+              </div>
+              <div class="nav-stats">
+                <div class="nav-stats-row"><span>تمت الإجابة:</span><strong>${answeredCount}</strong></div>
+                <div class="nav-stats-row"><span>متبقٍ:</span><strong>${remainingCount}</strong></div>
+                <div class="nav-stats-row"><span>معلّم للمراجعة:</span><strong>${session.flags.length}</strong></div>
+              </div>
+              <button type="button" class="btn-success" style="width:100%;" id="submitSideBtn">تسليم الامتحان الآن</button>
+            </aside>
+          </div>
+        `;
+
+        // Handlers
+        document.getElementById("backToHomeBtn").addEventListener("click", () => {
+          stopTimer();
+          if (!session.isCustom) {
+            saveDraft();
+            showToast("تم حفظ تقدمك تلقائياً — يمكنك الاستكمال في أي وقت.");
+          }
+          renderHome();
+          setView("home");
+        });
+
+        document.getElementById("flagBtn").addEventListener("click", toggleFlag);
+
+        document.getElementById("qOrderPdfBtn").addEventListener("click", () => setLiveQuestionOrder(false));
+        document.getElementById("qOrderShuffleBtn").addEventListener("click", () => setLiveQuestionOrder(true));
+
+        const oPdfBtn = document.getElementById("oOrderPdfBtn");
+        if (oPdfBtn) oPdfBtn.addEventListener("click", () => setLiveOptionOrder(false));
+        const oShufBtn = document.getElementById("oOrderShuffleBtn");
+        if (oShufBtn) oShufBtn.addEventListener("click", () => setLiveOptionOrder(true));
+
+        el.querySelectorAll("[data-pick]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const raw = btn.dataset.pick;
+            const val = q.type === "mcq" ? Number(raw) : raw === "true";
+            pickAnswer(val);
+          });
+        });
+
+        const clearBtn = document.getElementById("clearAnsBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            delete session.answers[q.id];
+            saveDraft();
+            renderQuiz();
+          });
+        }
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+          if (session.index > 0) {
+            session.index -= 1;
+            saveDraft();
+            renderQuiz();
+          }
+        });
+
+        const nextBtn = document.getElementById("nextBtn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            if (session.index < session.questionIds.length - 1) {
+              session.index += 1;
+              saveDraft();
+              renderQuiz();
+            }
+          });
+        }
+
+        const finishBtn = document.getElementById("finishBtn");
+        if (finishBtn) finishBtn.addEventListener("click", confirmSubmitQuiz);
+        document.getElementById("submitSideBtn").addEventListener("click", confirmSubmitQuiz);
+
+        el.querySelectorAll("[data-jump]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            session.index = Number(btn.dataset.jump);
+            saveDraft();
+            renderQuiz();
+          });
+        });
+      }
+
+      function setLiveQuestionOrder(doShuffle) {
+        if (!session) return;
+        const currentId = session.questionIds[session.index];
+        const answeredCount = Object.keys(session.answers).length;
+
+        if (doShuffle) {
+          session.questionIds = shuffle(session.questionIds);
+          session.questionsShuffled = true;
+          showToast("تم خلط ترتيب الأسئلة عشوائياً (إجاباتك محفوظة).");
+        } else {
+          session.questionIds = sortPdfOrder(session.questionIds);
+          session.questionsShuffled = false;
+          showToast("تم إرجاع الأسئلة بنفس ترتيب ملف الـ PDF.");
+        }
+
+        if (answeredCount === 0) {
+          session.index = 0;
+        } else {
+          const newIdx = session.questionIds.indexOf(currentId);
+          session.index = newIdx >= 0 ? newIdx : 0;
+        }
+        saveDraft();
+        renderQuiz();
+      }
+
+      function setLiveOptionOrder(doShuffle) {
+        if (!session) return;
+        session.questionIds.forEach((id) => {
+          const q = QUESTION_MAP.get(id);
+          if (q.type === "mcq") {
+            session.optionOrders[id] = doShuffle ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3];
+          }
+        });
+        session.optionsShuffled = doShuffle;
+        saveDraft();
+        renderQuiz();
+        showToast(doShuffle
+          ? "تم خلط ترتيب الإجابات (A–D) مع حفظ اختياراتك."
+          : "تم إرجاع ترتيب الإجابات بنفس ملف الـ PDF."
+        );
+      }
+
+      function pickAnswer(val) {
+        if (!session) return;
+        const q = QUESTION_MAP.get(session.questionIds[session.index]);
+        if (session.mode === "practice" && session.answers[q.id] !== undefined) return;
+        session.answers[q.id] = val;
+        saveDraft();
+        renderQuiz();
+      }
+
+      function toggleFlag() {
+        if (!session) return;
+        const qId = session.questionIds[session.index];
+        const idx = session.flags.indexOf(qId);
+        if (idx >= 0) session.flags.splice(idx, 1);
+        else session.flags.push(qId);
+        saveDraft();
+        renderQuiz();
+      }
+
+      function confirmSubmitQuiz() {
+        if (!session) return;
+        const total = session.questionIds.length;
+        const unanswered = total - Object.keys(session.answers).length;
+        const flagged = session.flags.length;
+
+        if (unanswered === 0 && flagged === 0) {
+          finalizeQuiz(false);
+          return;
+        }
+
+        const parts = [];
+        if (unanswered > 0) parts.push(`<strong>${unanswered}</strong> سؤال لم تُجب عليه بعد`);
+        if (flagged > 0) parts.push(`<strong>${flagged}</strong> سؤال معلّم للمراجعة`);
+
+        openModal({
+          title: "تأكيد تسليم الامتحان",
+          body: `لا يزال لديك ${parts.join(" و ")}. هل تريد تسليم الامتحان والتصحيح الآن؟`,
+          confirmText: "تسليم وتصحيح",
+          cancelText: "العودة للمراجعة",
+          onConfirm: () => finalizeQuiz(false)
+        });
+      }
+
+      function finalizeQuiz(autoSubmitted) {
+        if (!session) return;
+        stopTimer();
+
+        const snap = session;
+        const total = snap.questionIds.length;
+        let correct = 0;
+        let wrong = 0;
+        let unanswered = 0;
+        let mcqCorrect = 0, mcqTotal = 0;
+        let tfCorrect = 0, tfTotal = 0;
+        const wrongIds = [];
+        const rightIds = [];
+
+        const items = snap.questionIds.map((id) => {
+          const q = QUESTION_MAP.get(id);
+          const userAns = snap.answers[id];
+          const isUnans = userAns === undefined;
+          const isRight = !isUnans && userAns === q.answer;
+          if (q.type === "mcq") mcqTotal += 1;
+          else tfTotal += 1;
+
+          if (isUnans) {
+            unanswered += 1;
+          } else if (isRight) {
+            correct += 1;
+            rightIds.push(id);
+            if (q.type === "mcq") mcqCorrect += 1;
+            else tfCorrect += 1;
+          } else {
+            wrong += 1;
+            wrongIds.push(id);
+          }
+
+          return {
+            q,
+            userAns,
+            isRight,
+            isUnans,
+            optionOrder: snap.optionOrders[id] || [0, 1, 2, 3]
+          };
+        });
+
+        const pct = Math.round((correct / total) * 100);
+        const mistakeSet = new Set(state.mistakes);
+        rightIds.forEach((id) => mistakeSet.delete(id));
+        wrongIds.forEach((id) => mistakeSet.add(id));
+        state.mistakes = Array.from(mistakeSet);
+
+        let justUnlockedStage = null;
+        let justUnlockedFinal = false;
+
+        if (!snap.isCustom) {
+          const wasUnlocked = snap.stageId ? isFullStageUnlocked(snap.stageId) : false;
+          const wasFinalUnlocked = isFinalExamUnlocked();
+
+          const prev = state.results[snap.key];
+          state.results[snap.key] = {
+            bestScore: prev ? Math.max(prev.bestScore, correct) : correct,
+            bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
+            lastScore: correct,
+            lastPct: pct,
+            total,
+            attempts: prev ? prev.attempts + 1 : 1,
+            completedAt: Date.now()
+          };
+          delete state.drafts[snap.key];
+
+          if (snap.stageId && (snap.part === "mcq" || snap.part === "tf")) {
+            if (!wasUnlocked && isFullStageUnlocked(snap.stageId)) {
+              justUnlockedStage = snap.stageId;
+            }
+          }
+          if (snap.part === "full" && !wasFinalUnlocked && isFinalExamUnlocked()) {
+            justUnlockedFinal = true;
+          }
+        }
+
+        saveState();
+
+        lastResult = {
+          meta: snap,
+          items,
+          total,
+          correct,
+          wrong,
+          unanswered,
+          pct,
+          mcqCorrect,
+          mcqTotal,
+          tfCorrect,
+          tfTotal,
+          wrongIds,
+          elapsed: snap.elapsed,
+          autoSubmitted,
+          justUnlockedStage,
+          justUnlockedFinal
+        };
+
+        reviewFilter = wrongIds.length > 0 ? "wrong" : "all";
+        session = null;
+        renderResults();
+        setView("results");
+      }
+
+      /* =====================================================================
+         RESULTS VIEW
+         ===================================================================== */
+      function renderResults() {
+        if (!lastResult) return;
+        const r = lastResult;
+        const el = document.getElementById("viewResults");
+        const grade = gradeInfo(r.pct);
+        const radius = 62;
+        const circumference = 2 * Math.PI * radius;
+        const dashOffset = circumference * (1 - r.pct / 100);
+
+        let unlockBanner = "";
+        if (r.justUnlockedStage) {
+          const st = STAGES.find((s) => s.id === r.justUnlockedStage);
+          unlockBanner = `
+            <div class="unlock-banner">
+              <div class="unlock-banner-text">🎉 ممتاز! تم فتح <strong>امتحان ${st.label} الكامل (30 سؤال)</strong> — MCQ + True/False معاً!</div>
+              <button type="button" class="btn-primary" id="startUnlockedStageBtn">ابدأ الامتحان الكامل الآن ←</button>
+            </div>
+          `;
+        } else if (r.justUnlockedFinal) {
+          unlockBanner = `
+            <div class="unlock-banner">
+              <div class="unlock-banner-text">🏆 مبروك! أنهيت جميع المراحل الأربع وتم فتح <strong>الامتحان الشامل النهائي (120 سؤال)</strong>!</div>
+              <button type="button" class="btn-primary" id="startUnlockedFinalBtn">ابدأ الامتحان النهائي ←</button>
+            </div>
+          `;
+        }
+
+        const showBreakdown = r.mcqTotal > 0 && r.tfTotal > 0;
+        const breakdownHtml = showBreakdown ? `
+          <div class="breakdown-bar">
+            <div class="breakdown-card">
+              <div class="breakdown-head">
+                <span>اختيار من متعدد (MCQ)</span>
+                <span class="part-score ${scoreTone(Math.round((r.mcqCorrect / r.mcqTotal) * 100))}">${r.mcqCorrect} / ${r.mcqTotal} (${Math.round((r.mcqCorrect / r.mcqTotal) * 100)}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${Math.round((r.mcqCorrect / r.mcqTotal) * 100)}%"></div>
+              </div>
+            </div>
+            <div class="breakdown-card">
+              <div class="breakdown-head">
+                <span>صح وغلط (True / False)</span>
+                <span class="part-score ${scoreTone(Math.round((r.tfCorrect / r.tfTotal) * 100))}">${r.tfCorrect} / ${r.tfTotal} (${Math.round((r.tfCorrect / r.tfTotal) * 100)}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${Math.round((r.tfCorrect / r.tfTotal) * 100)}%"></div>
+              </div>
+            </div>
+          </div>
+        ` : "";
+
+        const filtered = r.items.filter((it) => {
+          if (reviewFilter === "wrong") return !it.isRight && !it.isUnans;
+          if (reviewFilter === "correct") return it.isRight;
+          if (reviewFilter === "unanswered") return it.isUnans;
+          return true;
+        });
+
+        const formatAns = (it, val) => {
+          if (val === undefined) return "—";
+          if (it.q.type === "tf") return val ? "True" : "False";
+          const dispIdx = it.optionOrder.indexOf(val);
+          return `${LETTERS[dispIdx >= 0 ? dispIdx : val]}) ${it.q.options[val]}`;
+        };
+
+        const reviewHtml = filtered.length === 0
+          ? `<div class="empty-state">لا توجد أسئلة في هذا التصنيف.</div>`
+          : filtered.map((it) => {
+              const cardCls = it.isRight ? "correct" : it.isUnans ? "unanswered" : "wrong";
+              const statusTxt = it.isRight ? "✓ إجابة صحيحة" : it.isUnans ? "○ غير مجاب عنه" : "✗ إجابة خاطئة";
+              const statusColor = it.isRight ? "var(--success)" : it.isUnans ? "var(--warning)" : "var(--error)";
+              return `
+                <article class="review-card ${cardCls}">
+                  <div class="review-top">
+                    <div class="q-badges">
+                      <span class="q-type-badge ${it.q.type === "tf" ? "tf" : ""}">${it.q.type === "mcq" ? `MCQ #${it.q.num}` : `True / False #${it.q.num}`}</span>
+                      <span class="q-type-badge">المرحلة ${it.q.stage}</span>
+                    </div>
+                    <strong style="font-size:0.82rem;color:${statusColor};">${statusTxt}</strong>
+                  </div>
+                  <p class="review-q ltr">${esc(it.q.q)}</p>
+                  <div class="review-answers ltr">
+                    <div class="ans-box ${it.isRight ? "ok" : it.isUnans ? "skip" : "bad"}">
+                      <span class="ans-label">إجابتك</span>
+                      <strong>${esc(formatAns(it, it.userAns))}</strong>
+                    </div>
+                    ${!it.isRight ? `
+                      <div class="ans-box ok">
+                        <span class="ans-label">الإجابة الصحيحة</span>
+                        <strong>${esc(formatAns(it, it.q.answer))}</strong>
+                      </div>
+                    ` : ""}
+                  </div>
+                </article>
+              `;
+            }).join("");
+
+        el.innerHTML = `
+          <section class="result-hero">
+            <div class="score-ring-wrap">
+              <svg viewBox="0 0 150 150" aria-hidden="true">
+                <circle cx="75" cy="75" r="${radius}" fill="none" stroke="var(--surface-3)" stroke-width="12"/>
+                <circle cx="75" cy="75" r="${radius}" fill="none" stroke="${grade.color}" stroke-width="12"
+                        stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}"/>
+              </svg>
+              <div class="score-ring-text">
+                <div class="score-ring-pct" style="color:${grade.color}">${r.pct}%</div>
+                <div class="score-ring-raw">${r.correct} / ${r.total}</div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="result-grade">${grade.label}</h2>
+              <p class="result-sub">${esc(r.meta.title)} — ${grade.sub}${r.autoSubmitted ? " (تم التسليم بانتهاء الوقت)" : ""}</p>
+              <div class="result-metrics">
+                <span class="metric-chip ok">✓ صحيح: ${r.correct}</span>
+                <span class="metric-chip bad">✗ خطأ: ${r.wrong}</span>
+                <span class="metric-chip skip">○ غير مجاب: ${r.unanswered}</span>
+                ${r.meta.timerMode !== "off" ? `<span class="metric-chip">⏱ الوقت: ${formatTime(r.elapsed)}</span>` : ""}
+              </div>
+              <div class="result-actions">
+                ${r.wrongIds.length > 0 ? `<button type="button" class="btn-primary" id="retryMistakesBtn">إعادة حل الأخطاء فقط (${r.wrongIds.length})</button>` : ""}
+                <button type="button" class="btn-outline" id="retakeQuizBtn">إعادة نفس الامتحان</button>
+                <button type="button" class="btn-outline" id="resultsHomeBtn">العودة للمراحل</button>
+              </div>
+            </div>
+          </section>
+
+          ${unlockBanner}
+          ${breakdownHtml}
+
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">مراجعة الأسئلة والإجابات</h3>
+              <p class="section-sub">قارن إجاباتك بالإجابة النموذجية من ملف الـ PDF.</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <button type="button" class="filter-btn ${reviewFilter === "all" ? "active" : ""}" data-filter="all">الكل (${r.total})</button>
+            <button type="button" class="filter-btn ${reviewFilter === "wrong" ? "active" : ""}" data-filter="wrong">الأخطاء (${r.wrong})</button>
+            <button type="button" class="filter-btn ${reviewFilter === "correct" ? "active" : ""}" data-filter="correct">الصحيحة (${r.correct})</button>
+            <button type="button" class="filter-btn ${reviewFilter === "unanswered" ? "active" : ""}" data-filter="unanswered">غير المجاب عنها (${r.unanswered})</button>
+          </div>
+
+          <section class="review-list">${reviewHtml}</section>
+        `;
+
+        const retryBtn = document.getElementById("retryMistakesBtn");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => startCustomMistakeQuiz(r.wrongIds, "إعادة الأخطاء"));
+        }
+
+        document.getElementById("retakeQuizBtn").addEventListener("click", () => {
+          if (r.meta.isCustom) startCustomMistakeQuiz(r.meta.questionIds, "إعادة التدريب");
+          else if (r.meta.part === "final") startFinalExam();
+          else startStageQuiz(r.meta.stageId, r.meta.part);
+        });
+
+        document.getElementById("resultsHomeBtn").addEventListener("click", () => {
+          renderHome();
+          setView("home");
+        });
+
+        const unlockedStBtn = document.getElementById("startUnlockedStageBtn");
+        if (unlockedStBtn) {
+          unlockedStBtn.addEventListener("click", () => startStageQuiz(r.justUnlockedStage, "full"));
+        }
+
+        const unlockedFinalBtn = document.getElementById("startUnlockedFinalBtn");
+        if (unlockedFinalBtn) {
+          unlockedFinalBtn.addEventListener("click", startFinalExam);
+        }
+
+        el.querySelectorAll("[data-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            reviewFilter = btn.dataset.filter;
+            renderResults();
+          });
+        });
+      }
+
+      /* =====================================================================
+         GLOBAL CONTROLS & KEYBOARD SHORTCUTS
+         ===================================================================== */
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveState();
+        applyTheme();
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        openModal({
+          title: "إعادة تعيين كل التقدم؟",
+          body: "سيتم حذف جميع الدرجات والمحاولات المحفوظة وقائمة الأخطاء، والبدء من جديد. لا يمكن التراجع عن هذه الخطوة.",
+          confirmText: "نعم، امسح التقدم",
+          cancelText: "إلغاء",
+          danger: true,
+          onConfirm: () => {
+            const theme = state.theme;
+            const prefs = state.prefs;
+            state = defaultState();
+            state.theme = theme;
+            state.prefs = prefs;
+            session = null;
+            lastResult = null;
+            saveState();
+            renderHome();
+            setView("home");
+            showToast("تمت إعادة تعيين التقدم بالكامل.");
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (currentView !== "quiz" || !session) return;
+        if (document.getElementById("modalBackdrop")) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        const key = e.key.toLowerCase();
+        const q = QUESTION_MAP.get(session.questionIds[session.index]);
+
+        if (q.type === "mcq") {
+          const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+          if (key in map) {
+            e.preventDefault();
+            const order = session.optionOrders[q.id] || [0, 1, 2, 3];
+            pickAnswer(order[map[key]]);
+            return;
+          }
+        } else {
+          if (key === "t" || key === "1") { e.preventDefault(); pickAnswer(true); return; }
+          if (key === "f" || key === "2") { e.preventDefault(); pickAnswer(false); return; }
+        }
+
+        if (key === "m") {
+          e.preventDefault();
+          toggleFlag();
+        } else if (e.key === "ArrowLeft") {
+          // RTL: Left arrow moves forward
+          if (session.index < session.questionIds.length - 1) {
+            e.preventDefault();
+            session.index += 1;
+            saveDraft();
+            renderQuiz();
+          }
+        } else if (e.key === "ArrowRight") {
+          // RTL: Right arrow moves backward
+          if (session.index > 0) {
+            e.preventDefault();
+            session.index -= 1;
+            saveDraft();
+            renderQuiz();
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (session.index < session.questionIds.length - 1) {
+            session.index += 1;
+            saveDraft();
+            renderQuiz();
+          } else {
+            confirmSubmitQuiz();
+          }
+        }
+      });
+
+      /* =====================================================================
+         BOOT
+         ===================================================================== */
+      applyTheme();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
